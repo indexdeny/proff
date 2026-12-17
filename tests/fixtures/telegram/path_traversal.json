@@ -1,0 +1,18 @@
+{
+  "name": "Exploit Attempt Chat",
+  "type": "personal_chat",
+  "id": 99887766,
+  "messages": [
+    {
+      "id": 701,
+      "type": "message",
+      "date": "2026-11-10T12:00:00",
+      "date_unixtime": "1794304800",
+      "from": "Mallory",
+      "from_id": "user666",
+      "file": "../../tg_save/private_chat.json",
+      "media_type": "document",
+      "text": "Попытка path traversal атаки"
+    }
+  ]
+}

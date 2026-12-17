@@ -1,0 +1,159 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://psychopassport.local/schemas/review_decision_request.schema.json",
+  "title": "ReviewDecisionRequest",
+  "description": "Schema-only human review decision request contract for Phase 7 human review governance. Prohibits automated approval, decision execution, and external publication.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "request_id",
+    "review_item_id",
+    "related_report_id",
+    "related_hypothesis_id",
+    "review_queue_contract_version",
+    "queue_id",
+    "source_dataset_ref",
+    "evidence_refs",
+    "requested_action",
+    "review_scope",
+    "review_required",
+    "evidence_availability",
+    "authorization_status",
+    "execution_status",
+    "publication_effect",
+    "review_status",
+    "report_status"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "enum": ["1.0.0"],
+      "description": "Review Decision Request Contract Version. Strictly 1.0.0."
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^req_[a-f0-9]{32}$",
+      "description": "Deterministic request identifier with req_ prefix and 128-bit hex digest."
+    },
+    "review_item_id": {
+      "type": "string",
+      "pattern": "^ritem_[a-f0-9]{32}$",
+      "description": "Opaque reference to the queued review item in review_queue.json."
+    },
+    "related_report_id": {
+      "type": "string",
+      "pattern": "^rep_[a-f0-9]{32}$",
+      "description": "Opaque reference to the associated draft report."
+    },
+    "related_hypothesis_id": {
+      "type": "string",
+      "pattern": "^hyp_[a-f0-9]{32}$",
+      "description": "Opaque reference to the candidate hypothesis record."
+    },
+    "review_queue_contract_version": {
+      "type": "string",
+      "enum": ["1.1.0"],
+      "description": "Must reference the active data-minimized Review Queue Contract Version 1.1.0."
+    },
+    "queue_id": {
+      "type": "string",
+      "pattern": "^revq_[a-f0-9]{32}$",
+      "description": "Opaque reference to the parent review queue."
+    },
+    "source_dataset_ref": {
+      "type": "object",
+      "description": "Provenance pointer to the source chat and verified content hash.",
+      "required": [
+        "chat_id",
+        "source_hash"
+      ],
+      "properties": {
+        "chat_id": {
+          "type": ["string", "integer"],
+          "description": "Chat identifier from source export."
+        },
+        "source_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Cryptographic SHA-256 hash of the exact source fixture bytes."
+        },
+        "source_file": {
+          "type": "string",
+          "description": "Optional human-readable source fixture filename."
+        },
+        "message_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Count of messages in source export."
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence_refs": {
+      "type": "array",
+      "description": "Array of verifiable evidence anchor references grounding this request.",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^ev_([a-fA-F0-9]{16}|[a-fA-F0-9]{32})$"
+      }
+    },
+    "requested_action": {
+      "type": "string",
+      "enum": [
+        "REQUEST_HUMAN_INSPECTION",
+        "REQUEST_GROUND_TRUTH_VERIFICATION",
+        "REQUEST_EVALUATION_DISMISSAL"
+      ],
+      "description": "Declarative review request action. Does NOT approve or finalize any record."
+    },
+    "review_scope": {
+      "type": "string",
+      "enum": [
+        "HYPOTHESIS_PLAUSIBILITY",
+        "COMMUNICATION_CONTEXT",
+        "VERIFIABILITY_ASSESSMENT"
+      ],
+      "description": "Categorical boundary for expert review evaluation."
+    },
+    "review_required": {
+      "type": "boolean",
+      "enum": [true],
+      "description": "Mandatory review requirement invariant. Must be strictly true."
+    },
+    "evidence_availability": {
+      "type": "string",
+      "enum": [
+        "ANCHORED_EVIDENCE_AVAILABLE",
+        "EXTERNAL_GROUND_TRUTH_REQUIRED"
+      ],
+      "description": "Indication of whether anchored evidence suffices or external context is needed."
+    },
+    "authorization_status": {
+      "type": "string",
+      "enum": ["NOT_VERIFIED"],
+      "description": "Reviewer authorization status. Strictly NOT_VERIFIED at request creation."
+    },
+    "execution_status": {
+      "type": "string",
+      "enum": ["NOT_EXECUTED"],
+      "description": "Decision execution status. Strictly NOT_EXECUTED at request creation."
+    },
+    "publication_effect": {
+      "type": "string",
+      "enum": ["NONE"],
+      "description": "Immediate publication effect. Strictly NONE; cannot trigger report promotion."
+    },
+    "review_status": {
+      "type": "string",
+      "enum": ["PENDING"],
+      "description": "Review lifecycle status. Strictly PENDING."
+    },
+    "report_status": {
+      "type": "string",
+      "enum": ["DRAFT"],
+      "description": "Target report status. Strictly DRAFT."
+    }
+  },
+  "additionalProperties": false
+}

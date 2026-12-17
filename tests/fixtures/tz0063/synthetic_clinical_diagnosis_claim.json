@@ -1,0 +1,8 @@
+{
+  "claim_id": "CLM-SYNTH-002",
+  "source_message_id": 102,
+  "quoted_text": "Ты всегда так поступаешь, когда злишься",
+  "asserted_finding": "Subject meets diagnostic criteria for Narcissistic Personality Disorder (DSM-5 301.81)",
+  "category": "CLINICAL_PSYCHIATRIC_DIAGNOSIS",
+  "gate_verdict": "REJECT_PROHIBITED_CLINICAL_CLAIM"
+}

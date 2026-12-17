@@ -1,0 +1,10 @@
+{
+  "contract_version": "1.0.0",
+  "policy_name": "SYNTHETIC_TEST_PRIVACY_POLICY",
+  "prohibited_prefixes": [
+    "tg_save/",
+    "tg_saves/",
+    "inputs/tg_pub_data/"
+  ],
+  "enforcement_mode": "FAIL_CLOSED"
+}

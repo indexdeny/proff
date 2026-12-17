@@ -1,6 +1,6 @@
 # Workspace Rule: Evidence Grounding & Data Privacy
 
-**Scope:** `C:\Users\candy\Desktop\lil_projects\proff` and all subdirectories  
+**Scope:** `<PROJECT_ROOT>` and all subdirectories  
 **Enforcement:** Mandatory / Always-On  
 
 ---

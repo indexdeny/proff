@@ -1,0 +1,24 @@
+{
+  "contract_version": "1.0.0",
+  "preflight_request_id": "pre_99887766554433221100aabbccddeeff",
+  "review_decision_request_ref": "req_112233445566778899aabbccddeeff00",
+  "review_item_ref": "ritem_aea38be757b54afa91644ac934265ea2",
+  "related_report_ref": "rep_390c5465f0df52f9e39dcd9cc377bff9",
+  "source_dataset_ref": {
+    "chat_id": 12345678,
+    "source_hash": "5f14564b1207587b9f5c9a3db0364c98177a7f89a27488169aa247ea963e1159",
+    "source_file": "synthetic_direct_1to1.json",
+    "message_count": 6
+  },
+  "source_manifest_sha256": "bf307640d49a7e25fc632037677a2f594ad8d2db64d7e1503db0f9e73b65f4f9",
+  "evidence_refs": [
+    "ev_c21de6b695ff94db"
+  ],
+  "reviewer_identity_status": "NOT_ESTABLISHED",
+  "authorization_status": "NOT_VERIFIED",
+  "consent_status": "NOT_ASSESSED",
+  "preflight_status": "PENDING",
+  "access_effect": "NONE",
+  "publication_effect": "NONE"
+}
+

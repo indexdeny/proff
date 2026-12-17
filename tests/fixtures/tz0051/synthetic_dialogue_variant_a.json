@@ -1,0 +1,63 @@
+{
+  "name": "Synthetic RU-UA Dialogue Variant A - Explicit Contradiction",
+  "type": "personal_chat",
+  "id": 999000201,
+  "messages": [
+    {
+      "id": 101,
+      "type": "message",
+      "date": "2026-11-11T10:00:00",
+      "date_unixtime": "1794384000",
+      "from": "Андрей Васильев",
+      "from_id": "user_synth_va_01",
+      "text": "Добрый день! Напоминаю, что финальное совещание назначено на 11:30 в конференц-зале."
+    },
+    {
+      "id": 102,
+      "type": "message",
+      "date": "2026-11-11T10:05:00",
+      "date_unixtime": "1794384300",
+      "from": "Марина Шевченко",
+      "from_id": "user_synth_va_02",
+      "reply_to_message_id": 101,
+      "text": "Доброго дня, Андрію! Побачила повідомлення, готую звіт для ТОВ Енергопром."
+    },
+    {
+      "id": 103,
+      "type": "message",
+      "date": "2026-11-11T10:10:00",
+      "date_unixtime": "1794384600",
+      "from": "Андрей Васильев",
+      "from_id": "user_synth_va_01",
+      "text": "Отлично, сумма контракта утверждена на 75000 гривен."
+    },
+    {
+      "id": 104,
+      "type": "message",
+      "date": "2026-11-11T10:15:30",
+      "date_unixtime": "1794384930",
+      "from": "Марина Шевченко",
+      "from_id": "user_synth_va_02",
+      "reply_to_message_id": 101,
+      "text": "Чекайте, ви кажете на 11:30? Але у нас же зафіксовано нараду на 16:00, а не на 11:30!"
+    },
+    {
+      "id": 105,
+      "type": "message",
+      "date": "2026-11-11T10:20:00",
+      "date_unixtime": "1794385200",
+      "from": "Андрей Васильев",
+      "from_id": "user_synth_va_01",
+      "text": "Сейчас проверю календарь с Михаилом Петровичем."
+    },
+    {
+      "id": 106,
+      "type": "message",
+      "date": "2026-11-11T10:25:00",
+      "date_unixtime": "1794385500",
+      "from": "Марина Шевченко",
+      "from_id": "user_synth_va_02",
+      "text": "Добре, буду на зв'язку у Харкові."
+    }
+  ]
+}

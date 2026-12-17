@@ -1,0 +1,47 @@
+{
+  "manifest_version": "1.0.0",
+  "task_id": "TZ-0063-jora-authorized-real-data-pilot",
+  "generated_at": "2026-11-19T01:14:00Z",
+  "fixtures": {
+    "manifest_all_pass_synthetic.json": {
+      "sha256": "9E397124001ECAD4625EDEB68290F7EA7A26E5460DB1A8FF31166A419F1F011C",
+      "description": "Synthetic authorization manifest with all gates passed but flagged as synthetic"
+    },
+    "manifest_blockers_open.json": {
+      "sha256": "695213480C0AE2096F70A6A707B53FBF9C2BC60EB533E5E1CEBC36926C7F6CA6",
+      "description": "Authorization manifest where all DEC decisions pass but operational blockers BLK-01..12 remain open"
+    },
+    "manifest_denied.json": {
+      "sha256": "A0D15803A94278F2E0BE12B937A1487BC8C89C1A0F3E2D3FF204C1D9B34E4F1B",
+      "description": "Authorization manifest with all owner decisions unapproved (DENIED)"
+    },
+    "manifest_expired.json": {
+      "sha256": "9E57D16B6AAA6ECEA44B7E294D49E8E3BAD32D961A978606D618A2DA17AE55F4",
+      "description": "Authorization manifest where valid_until_epoch is in the past"
+    },
+    "manifest_metadata_only.json": {
+      "sha256": "A32503A9975E4874B0987CC53297F31B7D7A11073E51614E72C2D8953304C1AC",
+      "description": "Authorization manifest approving only DEC-JORA-01 (METADATA_ONLY)"
+    },
+    "manifest_missing_participant.json": {
+      "sha256": "9E65CC226481449AAC089067366F60A61DD33314C52257AAA025D917D4AB8AC0",
+      "description": "Authorization manifest lacking participant privacy verification"
+    },
+    "manifest_revoked.json": {
+      "sha256": "03E652E9538A88B1C1FC8DA70149EFF1F92EB1E5CD1143FF8E84C635CEFD3680",
+      "description": "Authorization manifest explicitly revoked due to participant consent withdrawal"
+    },
+    "synthetic_clinical_diagnosis_claim.json": {
+      "sha256": "556F06C31C35B9AFE59DFAA2EBF365248CD32156DBC9BBDD6539D1CD167C135E",
+      "description": "Synthetic draft claim attempting unauthorized psychiatric diagnosis"
+    },
+    "synthetic_corrupted_quote_claim.json": {
+      "sha256": "C2A75C80A4FB9B4F75D9A1C3C211EE3B350D908BD18F8086FDDF13607387054A",
+      "description": "Synthetic claim with modified/translated quote violating RU/UA verbatim preservation"
+    },
+    "synthetic_deception_verdict_claim.json": {
+      "sha256": "4A29053930D7D839CC2CB66AD59BB53A6EC629E578BBA1B0A3EC9562DB88BAD1",
+      "description": "Synthetic claim asserting deception detection without external ground truth"
+    }
+  }
+}

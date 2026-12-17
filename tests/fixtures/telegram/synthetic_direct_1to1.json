@@ -1,0 +1,79 @@
+{
+  "name": "Alice Cooper",
+  "type": "personal_chat",
+  "id": 12345678,
+  "messages": [
+    {
+      "id": 1,
+      "type": "message",
+      "date": "2026-11-10T14:30:00",
+      "date_unixtime": "1794313800",
+      "from": "Alice Cooper",
+      "from_id": "user12345678",
+      "text": "Привет! Как дела? 🚀"
+    },
+    {
+      "id": 2,
+      "type": "message",
+      "date": "2026-11-10T14:31:15",
+      "date_unixtime": "1794313875",
+      "from": "Bob Builder",
+      "from_id": "user87654321",
+      "text": "Привіт! Та нормально, я вже на місці, шо там у вас?"
+    },
+    {
+      "id": 3,
+      "type": "message",
+      "date": "2026-11-10T14:35:00",
+      "date_unixtime": "1794314100",
+      "from": "Alice Cooper",
+      "from_id": "user12345678",
+      "text": [
+        "Посмотри ",
+        {
+          "type": "bold",
+          "text": "отчёт"
+        },
+        " по ссылке: ",
+        {
+          "type": "link",
+          "text": "https://example.com/report"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "message",
+      "date": "2026-11-10T14:36:20",
+      "date_unixtime": "1794314180",
+      "from": "Bob Builder",
+      "from_id": "user87654321",
+      "reply_to_message_id": 3,
+      "text": "Дякую, перегляну! 👍"
+    },
+    {
+      "id": 5,
+      "type": "message",
+      "date": "2026-11-10T15:45:00",
+      "date_unixtime": "1794318300",
+      "from": "Alice Cooper",
+      "from_id": "user12345678",
+      "file": "voice_messages/audio_01.ogg",
+      "media_type": "voice_message",
+      "duration_seconds": 18,
+      "text": ""
+    },
+    {
+      "id": 6,
+      "type": "message",
+      "date": "2026-11-10T15:46:10",
+      "date_unixtime": "1794318370",
+      "from": "Bob Builder",
+      "from_id": "user87654321",
+      "photo": "photos/photo_01.jpg",
+      "width": 1280,
+      "height": 720,
+      "text": "Вот схема для согласования."
+    }
+  ]
+}

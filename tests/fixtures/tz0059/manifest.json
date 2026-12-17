@@ -1,0 +1,18 @@
+{
+  "contract_version": "1.0.0",
+  "task_id": "TZ-0059-synthetic-human-review-workbench",
+  "created_at": "2026-11-18T19:58:30Z",
+  "description": "Synthetic fixtures for human review workbench edge case verification (E59-01..E59-24)",
+  "fixtures": [
+    {
+      "name": "synthetic_valid_manual_decision.json",
+      "purpose": "Valid manual human review decision request complying with FR-05",
+      "sha256": "9966ee32c0a7f1e6de3d60288dfe6ed6897f91b4378fe936a2ea037afe76b856"
+    },
+    {
+      "name": "synthetic_invalid_decision_enum.json",
+      "purpose": "Negative fixture testing invalid decision enum rejection",
+      "sha256": "739f5edc8eeefa405d72cb74b13ecd720e17908d37cd4745f2925265461547ae"
+    }
+  ]
+}

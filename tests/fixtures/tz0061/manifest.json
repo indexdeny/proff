@@ -1,0 +1,27 @@
+{
+  "manifest_version": "1.0.0",
+  "task_id": "TZ-0061-ph07-e2e-lineage-owner-uat",
+  "created_at": "2026-11-18T22:35:00Z",
+  "fixtures": {
+    "synthetic_scenario_a_decision_request.json": {
+      "sha256": "a60be655fa62d75196773f7eda2cd590db09a2cc52c7e44f77ba76c74056917d",
+      "purpose": "Synthetic review decisions for Scenario A lifecycle verification"
+    },
+    "synthetic_scenario_b_decision_request.json": {
+      "sha256": "c51af815ccdd9a938b950dadfdaafa7326354c56ef55262e6016475c0d983c17",
+      "purpose": "Synthetic review decisions for Scenario B lifecycle verification"
+    },
+    "synthetic_altered_quote_decision.json": {
+      "sha256": "e4a3f9a177ff2c438912082c9e0ce9bc80b271e96c5cc81dea11cabbbacd1fea",
+      "purpose": "Negative test fixture with altered quote text"
+    },
+    "synthetic_unauthorized_trusted_reviewer.json": {
+      "sha256": "0e6da88fae2690331d8f97d2d39d9fcd1ab990de81a3d7c850b83dd5182ba78a",
+      "purpose": "Negative test fixture with simulated operator claiming trusted review"
+    },
+    "synthetic_cross_run_decision.json": {
+      "sha256": "abc13a2f8cf09211c0f1826986e4509524e425c10e37a75c5c04a64537b9b139",
+      "purpose": "Negative test fixture with foreign session and cross-run ID"
+    }
+  }
+}

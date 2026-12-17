@@ -1,0 +1,12 @@
+{
+  "contract_version": "1.0.0",
+  "target_candidate_id": "jora",
+  "permitted_scope": "tg_saves/jora",
+  "approved_purpose": "RESEARCH_ONLY_OBSERVATIONAL_COMMUNICATION_ANALYSIS",
+  "dec_jora_01": true,
+  "dec_jora_02": false,
+  "dec_jora_03": false,
+  "participant_privacy_verified": false,
+  "operational_blockers_resolved": false,
+  "is_synthetic": true
+}

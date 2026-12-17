@@ -1,0 +1,25 @@
+{
+  "name": "Duplicate ID Chat",
+  "type": "personal_chat",
+  "id": 55667788,
+  "messages": [
+    {
+      "id": 501,
+      "type": "message",
+      "date": "2026-11-10T10:00:00",
+      "date_unixtime": "1794297600",
+      "from": "Alice",
+      "from_id": "user1",
+      "text": "Первое сообщение с ID 501"
+    },
+    {
+      "id": 501,
+      "type": "message",
+      "date": "2026-11-10T10:01:00",
+      "date_unixtime": "1794297660",
+      "from": "Alice",
+      "from_id": "user1",
+      "text": "Конфликтующий дубликат ID 501 в том же чате"
+    }
+  ]
+}

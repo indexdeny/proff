@@ -1,0 +1,227 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://psychopassport.local/schemas/report_draft.schema.json",
+  "title": "ReportDraft",
+  "description": "Draft structural evidence report grounded in verifiable evidence anchors and structural observations without psychological inference.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "report_id",
+    "report_type",
+    "report_status",
+    "source_dataset_ref",
+    "evidence_contract_version",
+    "observation_contract_version",
+    "hypothesis_contract_version",
+    "verified_observations",
+    "display_redaction",
+    "limitations_and_uncertainty",
+    "review_queue_ref"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "enum": ["1.0.0"],
+      "description": "Report Draft Contract Version. Strictly 1.0.0."
+    },
+    "report_id": {
+      "type": "string",
+      "pattern": "^rep_[a-f0-9]{32}$",
+      "description": "Deterministic identifier derived from canonical inputs."
+    },
+    "report_type": {
+      "type": "string",
+      "enum": ["STRUCTURAL_EVIDENCE_SUMMARY"],
+      "description": "Strictly non-diagnostic report type."
+    },
+    "report_status": {
+      "type": "string",
+      "enum": ["DRAFT"],
+      "description": "Report status. Strictly DRAFT; cannot be FINAL in this version."
+    },
+    "source_dataset_ref": {
+      "type": "object",
+      "required": [
+        "chat_id",
+        "source_hash"
+      ],
+      "properties": {
+        "chat_id": {
+          "type": ["string", "integer"]
+        },
+        "source_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source_file": {
+          "type": "string"
+        },
+        "message_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence_contract_version": {
+      "type": "string",
+      "enum": ["1.0.0", "1.1.0"]
+    },
+    "observation_contract_version": {
+      "type": "string",
+      "enum": ["1.0.0", "1.1.0"]
+    },
+    "hypothesis_contract_version": {
+      "type": "string",
+      "enum": ["1.0.0"]
+    },
+    "verified_observations": {
+      "type": "array",
+      "description": "Verified structural observations included in the report.",
+      "items": {
+        "type": "object",
+        "required": [
+          "observation_id",
+          "observation_category",
+          "observation_text",
+          "evidence_refs",
+          "claim_verification_status",
+          "display_excerpt",
+          "redaction_applied"
+        ],
+        "properties": {
+          "observation_id": {
+            "type": "string",
+            "pattern": "^obs_([a-fA-F0-9]{16}|[a-fA-F0-9]{32})$"
+          },
+          "observation_category": {
+            "type": "string"
+          },
+          "observation_text": {
+            "type": "string"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^ev_([a-fA-F0-9]{16}|[a-fA-F0-9]{32})$"
+            }
+          },
+          "claim_verification_status": {
+            "type": "string",
+            "enum": ["VERIFIED"]
+          },
+          "source_reference_status": {
+            "type": "string",
+            "enum": ["VALID"]
+          },
+          "quote_integrity_status": {
+            "type": "string",
+            "enum": ["MATCH", "NOT_APPLICABLE"]
+          },
+          "display_excerpt": {
+            "type": "string"
+          },
+          "redaction_applied": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "display_redaction": {
+      "type": "object",
+      "required": [
+        "redaction_enabled",
+        "redaction_method",
+        "redacted_token_count",
+        "target_categories"
+      ],
+      "properties": {
+        "redaction_enabled": {
+          "type": "boolean"
+        },
+        "redaction_method": {
+          "type": "string",
+          "enum": ["NONE", "SYNTHETIC_EXPLICIT_TOKEN_MASK"]
+        },
+        "redacted_token_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "target_categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "limitations_and_uncertainty": {
+      "type": "object",
+      "required": [
+        "ground_truth_status",
+        "alternatives_status",
+        "structural_limitations",
+        "defensive_disclaimer"
+      ],
+      "properties": {
+        "ground_truth_status": {
+          "type": "string",
+          "enum": ["UNAVAILABLE"]
+        },
+        "alternatives_status": {
+          "type": "string",
+          "enum": [
+            "NOT_ASSESSED",
+            "CANDIDATES_IDENTIFIED",
+            "EVALUATED"
+          ]
+        },
+        "structural_limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "defensive_disclaimer": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "review_queue_ref": {
+      "type": "object",
+      "required": [
+        "queue_id",
+        "pending_items_count",
+        "review_required",
+        "review_status"
+      ],
+      "properties": {
+        "queue_id": {
+          "type": "string",
+          "pattern": "^revq_[a-f0-9]{32}$"
+        },
+        "pending_items_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "review_required": {
+          "type": "boolean",
+          "enum": [true]
+        },
+        "review_status": {
+          "type": "string",
+          "enum": ["PENDING"]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

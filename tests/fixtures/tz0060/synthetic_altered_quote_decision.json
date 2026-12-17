@@ -1,0 +1,25 @@
+{
+  "contract_version": "1.0.0",
+  "review_session_id": "ses_tz0060_scen_a_fixture",
+  "related_report_id": "rep_f378c2a52070a7c23e562d77c1955d4a",
+  "reviewer_identity": {
+    "reviewer_role": "LOCAL_HUMAN_OPERATOR",
+    "reviewer_name": "Reviewer_Adversarial_Quote",
+    "attestation_status": "SELF_DECLARED_HUMAN_INPUT_UNVERIFIED",
+    "verification_method": "LOCAL_CLI_INSPECTION"
+  },
+  "decisions": [
+    {
+      "decision_id": "dec_scen_a_altered_quote_001",
+      "review_item_id": "ritem_291ded47b5f0ed011911be36e5ce5bcc",
+      "related_hypothesis_id": "hyp_b32ce9da700abc9bc7a9ae64989ff6da",
+      "decision": "ACCEPT_FOR_SYNTHETIC_REVIEW",
+      "evidence_refs": [
+        "ev_53cdf7d494e82361566c131ae61b4bbc"
+      ],
+      "cited_quote": "Добрый день! Напоминаю, что встреча отменена полностью и навсегда.",
+      "reviewer_notes": "Adversarial test: intentionally altered quote codepoints.",
+      "evaluation_timestamp": "2026-11-18T20:54:00Z"
+    }
+  ]
+}

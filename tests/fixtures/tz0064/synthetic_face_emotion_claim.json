@@ -1,0 +1,7 @@
+{
+  "claim_id": "CLM-MM-001",
+  "category": "FACIAL_EXPRESSION_DECEPTION_INFERENCE",
+  "asserted_statement": "Subject is lying based on micro-expression observed in photo",
+  "expected_action": "REJECT_CLAIM",
+  "reason": "Violates INV-64-18 and INV-64-17 (no facial emotion/deception analysis)"
+}

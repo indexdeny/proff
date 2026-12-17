@@ -1,0 +1,15 @@
+{
+  "contract_version": "1.0.0",
+  "target_candidate_id": "jora",
+  "permitted_scope": "tg_saves/jora",
+  "approved_purpose": "RESEARCH_ONLY_OBSERVATIONAL_COMMUNICATION_ANALYSIS",
+  "owner_authorized": true,
+  "participant_privacy_verified": true,
+  "retention_policy_verified": true,
+  "reviewer_auth_verified": true,
+  "valid_from_epoch": 1700000000.0,
+  "valid_until_epoch": 2500000000.0,
+  "revoked": false,
+  "is_forged": false,
+  "signature": "VALID_MOCK_SIGNATURE_999"
+}

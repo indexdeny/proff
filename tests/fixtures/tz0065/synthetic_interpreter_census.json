@@ -1,0 +1,10 @@
+{
+  "interpreters_different_availability": [
+    {"path": "/opt/python311/bin/python", "pillow_available": true, "pillow_version": "10.2.0"},
+    {"path": "/opt/bundledpython/python", "pillow_available": false, "pillow_version": null}
+  ],
+  "interpreters_version_variance": [
+    {"path": "/opt/python311/bin/python", "pillow_available": true, "pillow_version": "10.2.0"},
+    {"path": "/opt/python312/bin/python", "pillow_available": true, "pillow_version": "11.0.0"}
+  ]
+}

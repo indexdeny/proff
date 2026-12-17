@@ -23,7 +23,7 @@ Git is **never** a storage medium for raw personal communications, unconsented b
 ## 2. Project Boundary
 
 All Git commands and references must operate exclusively within the canonical write root:
-`C:\Users\candy\Desktop\lil_projects\proff`
+`<PROJECT_ROOT>`
 
 Cross-boundary indexing, symlink escapes, parent directory traversal, and modification of global or ancestral repositories are strictly forbidden.
 

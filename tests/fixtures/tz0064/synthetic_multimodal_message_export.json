@@ -1,0 +1,13 @@
+{
+  "id": 201,
+  "type": "message",
+  "date": "2026-05-12T14:30:00",
+  "date_unixtime": "1715524200",
+  "from": "Собеседник",
+  "from_id": "user100200",
+  "text": "Вот распечатка счетов за прошлый месяц",
+  "photo": "photos/photo_201.jpg",
+  "photo_size_bytes": 1048576,
+  "width": 1920,
+  "height": 1080
+}

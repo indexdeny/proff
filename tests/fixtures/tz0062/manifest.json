@@ -1,0 +1,43 @@
+{
+  "manifest_version": "1.0.0",
+  "task_id": "TZ-0062-owner-uat-session-evidence-integrity",
+  "generated_at": "2026-11-18T21:50:00Z",
+  "fixtures": {
+    "synthetic_scenario_b_duplicate_decision.json": {
+      "sha256": "B52DBDB0722FC1BA1D681A7322FEE9E3431D91D0B4E5F50DEBFC42ED2F8F4D29",
+      "description": "Decision payload containing duplicate conflicting dispositions for the same review item"
+    },
+    "synthetic_scenario_b_tampered_anchor.json": {
+      "sha256": "0CBA60D23D7D64080AEB2019584A31FB70B1D54861B335AF34E99B1F37E65AF1",
+      "description": "Decision payload referencing foreign/dangling evidence anchor"
+    },
+    "synthetic_scenario_b_tampered_audit_record.json": {
+      "sha256": "EE1A883C9DE707C33513D8D361393FED687DC130D3CE321AD89872791D00CE9B",
+      "description": "Recorded decision payload with tampered schema disposition contradicting enum"
+    },
+    "synthetic_scenario_b_tampered_decision_id.json": {
+      "sha256": "C8F1BF5273179D09FAA89AAF452A8D4F2CC9543DF8DAC75BC55B44B246D73095",
+      "description": "Decision payload containing duplicate decision IDs"
+    },
+    "synthetic_scenario_b_tampered_item_id.json": {
+      "sha256": "E5CD1585DA8C1ED120CCCCE154DE23B771E919614534C41F99B96473F3E262D7",
+      "description": "Decision payload referencing unknown review item ID"
+    },
+    "synthetic_scenario_b_tampered_pending_count.json": {
+      "sha256": "D04DA6FC4D47D750705A847FA61E9215D5AA262BF95320D31C665B0AE46418CF",
+      "description": "Recorded decision payload with manipulated pending item count breaking conservation"
+    },
+    "synthetic_scenario_b_tampered_report_id.json": {
+      "sha256": "093822C4E22F506F404A17F4C8FFB16E49EE4173651EC21EBA61A13EEBB9CC8A",
+      "description": "Decision payload targeting foreign report ID"
+    },
+    "synthetic_scenario_b_valid_recorded_decisions.json": {
+      "sha256": "8B3A8E485967E3182D44513CAE92A8CDC330CAA49F6E7AF97F65860C9FADB4D5",
+      "description": "Valid recorded decisions file for Scenario B multi-item review"
+    },
+    "synthetic_scenario_b_wrong_run.json": {
+      "sha256": "1A3931021E4D3BEBDB8634BE75E5F79CC4A0F16B2180C8C9B649312375AE7BE1",
+      "description": "Decision payload referencing mismatched synthetic run ID"
+    }
+  }
+}

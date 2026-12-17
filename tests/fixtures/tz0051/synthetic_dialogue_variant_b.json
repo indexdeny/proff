@@ -1,0 +1,63 @@
+{
+  "name": "Synthetic RU-UA Dialogue Variant B - Consistent Statements",
+  "type": "personal_chat",
+  "id": 999000202,
+  "messages": [
+    {
+      "id": 201,
+      "type": "message",
+      "date": "2026-11-11T09:00:00",
+      "date_unixtime": "1794380400",
+      "from": "Игорь Мельник",
+      "from_id": "user_synth_vb_01",
+      "text": "Доброе утро, Елена! Согласовываем созвон с подрядчиком ТОВ Инвестбуд ровно на 10:00."
+    },
+    {
+      "id": 202,
+      "type": "message",
+      "date": "2026-11-11T09:05:00",
+      "date_unixtime": "1794380700",
+      "from": "Елена Бондаренко",
+      "from_id": "user_synth_vb_02",
+      "reply_to_message_id": 201,
+      "text": "Доброго ранку, Ігоре! Так, підтверджую, зідзвонюємося о 10:00 без запізнень."
+    },
+    {
+      "id": 203,
+      "type": "message",
+      "date": "2026-11-11T09:10:00",
+      "date_unixtime": "1794381000",
+      "from": "Игорь Мельник",
+      "from_id": "user_synth_vb_01",
+      "text": "Все материалы по объекту в городе Львов переданы на согласование."
+    },
+    {
+      "id": 204,
+      "type": "message",
+      "date": "2026-11-11T09:15:00",
+      "date_unixtime": "1794381300",
+      "from": "Елена Бондаренко",
+      "from_id": "user_synth_vb_02",
+      "text": "Чудово, кошторис на 120000 гривень перевірено інженером Сергієм Олексійовичем."
+    },
+    {
+      "id": 205,
+      "type": "message",
+      "date": "2026-11-11T09:20:00",
+      "date_unixtime": "1794381600",
+      "from": "Игорь Мельник",
+      "from_id": "user_synth_vb_01",
+      "text": "Тогда жду звонка в 10:00, ссылка уже в календаре."
+    },
+    {
+      "id": 206,
+      "type": "message",
+      "date": "2026-11-11T09:25:00",
+      "date_unixtime": "1794381900",
+      "from": "Елена Бондаренко",
+      "from_id": "user_synth_vb_02",
+      "reply_to_message_id": 205,
+      "text": "До зв'язку о 10:00!"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "contract_version": "1.0.0",
+  "review_session_id": "ses_synth_valid_session_001",
+  "related_report_id": "rep_f378c2a52070a7c23e562d77c1955d4a",
+  "reviewer_identity": {
+    "reviewer_role": "LOCAL_HUMAN_OPERATOR",
+    "reviewer_name": "Reviewer_Alex_Doe",
+    "attestation_status": "SELF_DECLARED_HUMAN_INPUT_UNVERIFIED",
+    "verification_method": "LOCAL_CLI_INSPECTION"
+  },
+  "decisions": [
+    {
+      "decision_id": "dec_8c4f1e095a2b3c4d5e6f7a8b9c0d1e2f",
+      "review_item_id": "ritem_291ded47b5f0ed011911be36e5ce5bcc",
+      "related_hypothesis_id": "hyp_b32ce9da700abc9bc7a9ae64989ff6da",
+      "decision": "ACCEPT_FOR_SYNTHETIC_REVIEW",
+      "evidence_refs": [
+        "ev_53cdf7d494e82361566c131ae61b4bbc",
+        "ev_418a7d18b7ea0353b77de360e74de44e"
+      ],
+      "cited_quote": "Добрый день! Напоминаю, что финальное совещание назначено на 11:30 в конференц-зале.",
+      "reviewer_notes": "Синтетический аудит: подтверждено наличие временного расхождения между 11:30 и 16:00 в репликах. Принимается для включения в синтетический отчёт со статусом UNVERIFIED.",
+      "evaluation_timestamp": "2026-11-18T19:58:00Z"
+    }
+  ]
+}

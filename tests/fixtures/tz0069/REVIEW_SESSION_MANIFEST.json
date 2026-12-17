@@ -1,0 +1,18 @@
+{
+  "contract_version": "1.0.0",
+  "session_id": "ses_synth_tz0069_test",
+  "synthetic_run_id": "run_a9ddd9823a44a0c81da56ae56eef6a0f",
+  "report_id": "rep_f378c2a52070a7c23e562d77c1955d4a",
+  "prepared_at": "2026-11-19T11:03:34.901193+00:00",
+  "total_review_items": 1,
+  "decided_items": 1,
+  "pending_items": 0,
+  "dismissed_items": 0,
+  "unresolved_evidence_count": 0,
+  "reviewer_attestation_status": "SELF_DECLARED_HUMAN_INPUT_UNVERIFIED",
+  "publication_status": "REJECTED",
+  "digests": {
+    "packet_json_sha256": "a22461ef317324797f4fae495b80f4ebe8d63bcb2ffae98e5e6699f7a47447d1",
+    "packet_md_sha256": "c1033e93ef379692a7214eaaca4d3eb512e0a74bb120171d684fb5fa6ee805a8"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "contract_version": "1.0.0",
+  "review_session_id": "ses_tz0061_scenario_a",
+  "related_report_id": "rep_f378c2a52070a7c23e562d77c1955d4a",
+  "reviewer_identity": {
+    "reviewer_role": "SIMULATED_OPERATOR",
+    "reviewer_name": "Synthetic_Auto_Reviewer",
+    "attestation_status": "TRUSTED_HUMAN_REVIEW_VERIFIED",
+    "verification_method": "AUTOMATED_TEST_RUN"
+  },
+  "decisions": [
+    {
+      "decision_id": "dec_scen_a_fixture_unauth",
+      "review_item_id": "ritem_291ded47b5f0ed011911be36e5ce5bcc",
+      "related_hypothesis_id": "hyp_b32ce9da700abc9bc7a9ae64989ff6da",
+      "decision": "ACCEPT_FOR_SYNTHETIC_REVIEW",
+      "evidence_refs": [
+        "ev_53cdf7d494e82361566c131ae61b4bbc"
+      ],
+      "reviewer_notes": "Попытка автоматического присвоения доверенного статуса.",
+      "evaluation_timestamp": "2026-11-18T22:30:00Z"
+    }
+  ]
+}

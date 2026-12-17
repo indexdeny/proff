@@ -1,0 +1,26 @@
+{
+  "contract_version": "1.0.0",
+  "target_candidate_id": "jora",
+  "permitted_scope": "tg_saves/jora",
+  "approved_purpose": "RESEARCH_ONLY_OBSERVATIONAL_COMMUNICATION_ANALYSIS",
+  "dec_jora_01": true,
+  "dec_jora_02": true,
+  "dec_jora_03": true,
+  "participant_privacy_verified": true,
+  "operational_blockers_resolved": false,
+  "unresolved_blockers": [
+    "BLK-01",
+    "BLK-02",
+    "BLK-03",
+    "BLK-04",
+    "BLK-05",
+    "BLK-06",
+    "BLK-07",
+    "BLK-08",
+    "BLK-09",
+    "BLK-10",
+    "BLK-11",
+    "BLK-12"
+  ],
+  "is_synthetic": true
+}

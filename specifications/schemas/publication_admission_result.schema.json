@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://psychopassport.local/schemas/publication_admission_result.schema.json",
+  "title": "PublicationAdmissionResult",
+  "description": "Governing schema defining the deterministic result payload of publication admission validation under Phase 7 governance.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "admission_status",
+    "publication_mode",
+    "report_ref",
+    "manifest_integrity_status",
+    "schema_integrity_status",
+    "policy_integrity_status",
+    "error_codes",
+    "access_effect",
+    "authorization_status",
+    "report_status",
+    "review_status"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "enum": ["1.0.0"],
+      "description": "Admission Result Contract Version. Strictly 1.0.0."
+    },
+    "admission_status": {
+      "type": "string",
+      "enum": [
+        "LOCAL_DRAFT_ONLY",
+        "POLICY_VERIFIED_LOCAL_SYNTHETIC",
+        "REJECTED"
+      ],
+      "description": "Deterministic admission outcome. Never grants data access."
+    },
+    "publication_mode": {
+      "type": "string",
+      "enum": [
+        "STANDARD_SYNTHESIS_DRAFT",
+        "POLICY_GOVERNED_LOCAL_SYNTHETIC",
+        "UNKNOWN"
+      ],
+      "description": "Classification of the evaluated output directory structure."
+    },
+    "report_ref": {
+      "type": ["string", "null"],
+      "pattern": "^rep_[a-f0-9]{32}$",
+      "description": "Reference to the admitted report, or null if unparseable/rejected."
+    },
+    "manifest_integrity_status": {
+      "type": "string",
+      "enum": [
+        "VERIFIED",
+        "CORRUPTED",
+        "MISSING",
+        "NOT_CHECKED"
+      ],
+      "description": "Integrity evaluation of the physical manifest and artifact hashes."
+    },
+    "schema_integrity_status": {
+      "type": "string",
+      "enum": [
+        "VERIFIED",
+        "VIOLATION",
+        "NOT_CHECKED"
+      ],
+      "description": "Draft-07 schema compliance status across all component artifacts."
+    },
+    "policy_integrity_status": {
+      "type": "string",
+      "enum": [
+        "VERIFIED",
+        "NOT_APPLICABLE",
+        "VIOLATION",
+        "MISSING"
+      ],
+      "description": "Publication policy compliance status."
+    },
+    "error_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z0-9_]+$"
+      },
+      "description": "Machine-readable rejection error codes explaining failure classes without disclosing private data."
+    },
+    "access_effect": {
+      "type": "string",
+      "enum": ["NONE"],
+      "description": "Enforces that admission evaluation produces zero data access grant."
+    },
+    "authorization_status": {
+      "type": "string",
+      "enum": ["NOT_VERIFIED"],
+      "description": "Caller authorization remains strictly unverified."
+    },
+    "report_status": {
+      "type": "string",
+      "enum": ["DRAFT"],
+      "description": "Report lifecycle status remains strictly DRAFT."
+    },
+    "review_status": {
+      "type": "string",
+      "enum": ["PENDING"],
+      "description": "Review lifecycle status remains strictly PENDING."
+    }
+  },
+  "additionalProperties": false
+}
+

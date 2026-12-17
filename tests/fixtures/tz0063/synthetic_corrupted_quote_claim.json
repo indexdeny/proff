@@ -1,0 +1,9 @@
+{
+  "claim_id": "CLM-SYNTH-001",
+  "source_message_id": 101,
+  "original_quote": "Я завтра точно приду в 15:00",
+  "cited_quote": "I will definitely come tomorrow at 3 PM",
+  "quote_fidelity_status": "CORRUPTED_TRANSLATION_REJECTED",
+  "claim_type": "VERIFIABLE_DETAIL",
+  "review_status": "REJECTED_QUOTE_INTEGRITY_VIOLATION"
+}

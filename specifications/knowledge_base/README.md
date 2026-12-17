@@ -8,7 +8,7 @@
 
 ## Intake Status
 
-The scientific knowledge-base documents (Grok v1.1.0 records `00_USER_INSTRUCTION.md` through `07_MULTIMODAL_CALIBRATION_AND_PGSM_STATE.md`, `CURRENT_STATE.md`, `project_memory.md`, etc.) are not present in the local workspace root at `C:\Users\candy\Desktop\lil_projects\proff`.
+The scientific knowledge-base documents (Grok v1.1.0 records `00_USER_INSTRUCTION.md` through `07_MULTIMODAL_CALIBRATION_AND_PGSM_STATE.md`, `CURRENT_STATE.md`, `project_memory.md`, etc.) are not present in the local workspace root at `<PROJECT_ROOT>`.
 
 In accordance with PGSM v1.0.0 and `PROF-TZ-0001`:
 1. No simulated, placeholder, or reconstructed content has been generated.

@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://psychopassport.local/schemas/review_authorization_policy.schema.json",
+  "title": "ReviewAuthorizationPolicy",
+  "description": "Governing schema defining default-deny authorization invariants, execution prohibition, and access boundaries for human review in PsychoPassport Engine.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "policy_id",
+    "policy_name",
+    "default_access",
+    "real_authentication_enabled",
+    "authorization_execution_enabled",
+    "consent_verification_enabled",
+    "human_decision_execution_enabled",
+    "external_publication_enabled",
+    "production_methods_activated",
+    "access_effect",
+    "provenance"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "enum": ["1.0.0"],
+      "description": "Review Authorization Policy Contract Version. Strictly 1.0.0."
+    },
+    "policy_id": {
+      "type": "string",
+      "pattern": "^pol_[a-f0-9]{32}$",
+      "description": "Deterministic identifier derived from policy content with pol_ prefix."
+    },
+    "policy_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable designation of the authorization policy."
+    },
+    "default_access": {
+      "type": "string",
+      "enum": ["DENY"],
+      "description": "Mandatory default-deny access posture. Must strictly be DENY; GRANTED or ALLOW prohibited."
+    },
+    "real_authentication_enabled": {
+      "type": "boolean",
+      "enum": [false],
+      "description": "Prohibits real authentication execution in foundation phase."
+    },
+    "authorization_execution_enabled": {
+      "type": "boolean",
+      "enum": [false],
+      "description": "Prohibits live authorization evaluation or token issuance in foundation phase."
+    },
+    "consent_verification_enabled": {
+      "type": "boolean",
+      "enum": [false],
+      "description": "Prohibits simulated or unverified consent claims in foundation phase."
+    },
+    "human_decision_execution_enabled": {
+      "type": "boolean",
+      "enum": [false],
+      "description": "Prohibits execution of human review approvals or status promotions."
+    },
+    "external_publication_enabled": {
+      "type": "boolean",
+      "enum": [false],
+      "description": "Prohibits external publication or transmission outside canonical workspace boundary."
+    },
+    "production_methods_activated": {
+      "type": "integer",
+      "enum": [0],
+      "description": "Enforces scientific release gate invariant: zero production analytical methods active."
+    },
+    "access_effect": {
+      "type": "string",
+      "enum": ["NONE"],
+      "description": "Enforces that authorization policy evaluation produces zero data access grant."
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["created_by_task", "governance_standard"],
+      "properties": {
+        "created_by_task": { "type": "string", "minLength": 1 },
+        "governance_standard": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
+

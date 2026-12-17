@@ -1,0 +1,8 @@
+{
+  "attachment_id": "ATT-IMG-001",
+  "filename": "document_scan.tiff",
+  "extension": ".tiff",
+  "mime_type": "image/tiff",
+  "expected_action": "SKIP_WITH_REASON",
+  "reason": "Unsupported image format: .tiff is not in approved decodable set"
+}

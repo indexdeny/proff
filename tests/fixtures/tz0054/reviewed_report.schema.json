@@ -1,0 +1,447 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://psychopassport.local/schemas/reviewed_report.schema.json",
+  "title": "ReviewedReport",
+  "description": "Evidence-grounded reviewed report synthesizing verified structural observations and human review dispositions under PGSM v1.0.0 Phase 7 governance.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "report_id",
+    "report_type",
+    "report_status",
+    "synthetic_source_identity",
+    "analysis_scope",
+    "grounded_observations",
+    "review_dispositions",
+    "unverified_hypotheses",
+    "dismissed_items",
+    "pending_review_items",
+    "alternative_explanations",
+    "coverage_metrics",
+    "limitations_and_unknowns",
+    "scientific_release_boundary",
+    "authorization_boundary",
+    "publication_admission_result"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "enum": ["1.0.0"]
+    },
+    "report_id": {
+      "type": "string",
+      "pattern": "^rep_[a-f0-9]{32}$"
+    },
+    "report_type": {
+      "type": "string",
+      "enum": ["REVIEWED_STRUCTURAL_EVIDENCE_SUMMARY"]
+    },
+    "report_status": {
+      "type": "string",
+      "enum": ["DRAFT"]
+    },
+    "synthetic_source_identity": {
+      "type": "object",
+      "required": [
+        "chat_id",
+        "source_hash",
+        "source_file",
+        "message_count"
+      ],
+      "properties": {
+        "chat_id": {
+          "type": ["string", "integer"]
+        },
+        "source_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source_file": {
+          "type": "string"
+        },
+        "message_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "analysis_scope": {
+      "type": "object",
+      "required": [
+        "input_messages_count",
+        "normalized_messages_count",
+        "observations_count",
+        "evidence_anchors_count"
+      ],
+      "properties": {
+        "input_messages_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "normalized_messages_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observations_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evidence_anchors_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "grounded_observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "observation_id",
+          "observation_category",
+          "observation_text",
+          "evidence_refs",
+          "claim_verification_status",
+          "display_excerpt",
+          "redaction_applied"
+        ],
+        "properties": {
+          "observation_id": {
+            "type": "string",
+            "pattern": "^obs_([a-fA-F0-9]{16}|[a-fA-F0-9]{32})$"
+          },
+          "observation_category": {
+            "type": "string"
+          },
+          "observation_text": {
+            "type": "string"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^ev_([a-fA-F0-9]{16}|[a-fA-F0-9]{32})$"
+            }
+          },
+          "claim_verification_status": {
+            "type": "string",
+            "enum": ["VERIFIED"]
+          },
+          "display_excerpt": {
+            "type": "string"
+          },
+          "redaction_applied": {
+            "type": "boolean"
+          },
+          "quote_integrity_status": {
+            "type": "string"
+          },
+          "source_reference_status": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "review_dispositions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "decision_id",
+          "review_item_id",
+          "related_hypothesis_id",
+          "reviewer_id",
+          "reviewer_disposition",
+          "claim_status",
+          "publication_effect",
+          "evidence_refs"
+        ],
+        "properties": {
+          "decision_id": {
+            "type": "string"
+          },
+          "review_item_id": {
+            "type": "string"
+          },
+          "related_hypothesis_id": {
+            "type": "string"
+          },
+          "reviewer_id": {
+            "type": "string"
+          },
+          "reviewer_disposition": {
+            "type": "string",
+            "enum": ["MAINTAIN_UNVERIFIED", "DISMISSED"]
+          },
+          "claim_status": {
+            "type": "string",
+            "enum": ["UNVERIFIED"]
+          },
+          "publication_effect": {
+            "type": "string",
+            "enum": ["NONE"]
+          },
+          "reviewer_notes": {
+            "type": "string"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "unverified_hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "hypothesis_id",
+          "statement",
+          "hypothesis_status",
+          "evidence_refs"
+        ],
+        "properties": {
+          "hypothesis_id": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "hypothesis_status": {
+            "type": "string",
+            "enum": ["UNVERIFIED"]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "disposition": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "dismissed_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "review_item_id",
+          "related_hypothesis_id",
+          "reviewer_disposition"
+        ],
+        "properties": {
+          "review_item_id": {
+            "type": "string"
+          },
+          "related_hypothesis_id": {
+            "type": "string"
+          },
+          "reviewer_disposition": {
+            "type": "string",
+            "enum": ["DISMISSED"]
+          },
+          "reviewer_notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "pending_review_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "review_item_id",
+          "review_status"
+        ],
+        "properties": {
+          "review_item_id": {
+            "type": "string"
+          },
+          "review_status": {
+            "type": "string",
+            "enum": ["PENDING"]
+          },
+          "related_hypothesis_id": {
+            "type": "string"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "alternative_explanations": {
+      "type": ["object", "string", "array"],
+      "description": "Upstream alternative explanations or explicit unknown disclaimer"
+    },
+    "coverage_metrics": {
+      "type": "object",
+      "required": [
+        "total_review_items",
+        "reviewed_items",
+        "pending_items",
+        "dismissed_items",
+        "maintained_unverified_items",
+        "successful_run_dangling_evidence_refs",
+        "negative_test_injected_evidence_errors",
+        "unexpected_evidence_validation_failures"
+      ],
+      "properties": {
+        "total_review_items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reviewed_items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pending_items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dismissed_items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maintained_unverified_items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "successful_run_dangling_evidence_refs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "negative_test_injected_evidence_errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unexpected_evidence_validation_failures": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "limitations_and_unknowns": {
+      "type": "object",
+      "required": [
+        "ground_truth_status",
+        "alternatives_status",
+        "structural_limitations",
+        "defensive_disclaimer"
+      ],
+      "properties": {
+        "ground_truth_status": {
+          "type": "string",
+          "enum": ["UNAVAILABLE"]
+        },
+        "alternatives_status": {
+          "type": "string"
+        },
+        "structural_limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defensive_disclaimer": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "scientific_release_boundary": {
+      "type": "object",
+      "required": [
+        "scientific_status",
+        "production_methods_activated",
+        "real_data_readiness"
+      ],
+      "properties": {
+        "scientific_status": {
+          "type": "string",
+          "enum": ["RESEARCH_ONLY"]
+        },
+        "production_methods_activated": {
+          "type": "integer",
+          "enum": [0]
+        },
+        "real_data_readiness": {
+          "type": "string",
+          "enum": ["NO_GO"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "authorization_boundary": {
+      "type": "object",
+      "required": [
+        "real_resolver_enabled",
+        "private_data_accessed",
+        "publication_allowed"
+      ],
+      "properties": {
+        "real_resolver_enabled": {
+          "type": "boolean",
+          "enum": [false]
+        },
+        "private_data_accessed": {
+          "type": "boolean",
+          "enum": [false]
+        },
+        "publication_allowed": {
+          "type": "boolean",
+          "enum": [false]
+        }
+      },
+      "additionalProperties": false
+    },
+    "publication_admission_result": {
+      "type": "object",
+      "required": [
+        "contract_version",
+        "admission_status",
+        "access_effect",
+        "report_status"
+      ],
+      "properties": {
+        "contract_version": {
+          "type": "string",
+          "enum": ["1.0.0"]
+        },
+        "admission_status": {
+          "type": "string",
+          "enum": ["REJECTED", "LOCAL_DRAFT_ONLY"]
+        },
+        "access_effect": {
+          "type": "string",
+          "enum": ["NONE"]
+        },
+        "report_status": {
+          "type": "string",
+          "enum": ["DRAFT"]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

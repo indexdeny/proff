@@ -1,0 +1,9 @@
+{
+  "candidate_id": "jora",
+  "scope": "CONTENT",
+  "owner_confirmation": "CONFIRMED",
+  "permitted_operations": ["read_messages", "parse_telegram_json"],
+  "prohibited_operations": [],
+  "attested_at_utc": "2026-11-19T00:00:00Z",
+  "valid_until_utc": "2026-12-19T00:00:00Z"
+}

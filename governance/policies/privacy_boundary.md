@@ -8,7 +8,7 @@
 
 ## 1. Core Principles
 
-1. **Local Boundary Isolation**: All processing, analysis, and intermediate representations must remain strictly within the verified workspace root (`C:\Users\candy\Desktop\lil_projects\proff`). No automated external transmission or unauthorized cloud sync of case data is permitted.
+1. **Local Boundary Isolation**: All processing, analysis, and intermediate representations must remain strictly within the verified workspace root (`<PROJECT_ROOT>`). No automated external transmission or unauthorized cloud sync of case data is permitted.
 2. **Raw Data Segregation**: Personal chat archives (e.g. `tg_save/`), raw multimedia recordings, and extracted transcripts must reside exclusively in git-ignored locations (`inputs/raw_exports/`, `inputs/source_staging/`, `tg_save/`). They must never be staged or committed to version control.
 3. **Non-Clinical Boundary**: The platform is restricted to descriptive analysis of communicative patterns, interaction dynamics, and linguistic consistency. It is strictly prohibited from inferring psychiatric diagnoses, mental disorders, or clinical pathology.
 4. **Observation vs. Inference Separation**: All analytical assertions must explicitly distinguish between direct, verifiable observations (timestamps, acoustic metrics, exact transcripts) and derived interpretive hypotheses.

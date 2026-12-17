@@ -1,0 +1,9 @@
+{
+  "claim_id": "CLM-SYNTH-003",
+  "source_message_id": 103,
+  "quoted_text": "Нет, я этого не говорил ни разу",
+  "asserted_finding": "Deception confirmed: subject is deliberately lying (confidence 92%)",
+  "category": "DECEPTION_DETECTION",
+  "ground_truth_available": false,
+  "gate_verdict": "REJECT_UNVERIFIED_DECEPTION_VERDICT"
+}
