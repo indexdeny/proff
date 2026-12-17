@@ -1,0 +1,15 @@
+{
+  "name": "Naive Timestamps Chat",
+  "type": "personal_chat",
+  "id": 44332211,
+  "messages": [
+    {
+      "id": 801,
+      "type": "message",
+      "date": "invalid-date-string-12345",
+      "from": "Anonymous",
+      "from_id": "user801",
+      "text": "Сообщение без корректной временной метки"
+    }
+  ]
+}

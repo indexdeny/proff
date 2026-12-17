@@ -1,0 +1,191 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://psychopassport.local/schemas/hypothesis.schema.json",
+  "title": "Hypothesis",
+  "description": "Non-inferential analytical hypothesis candidate requiring human review and grounded in verifiable evidence and observations.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "hypothesis_id",
+    "hypothesis_kind",
+    "hypothesis_text",
+    "evidence_msgs",
+    "observation_refs",
+    "origin",
+    "hypothesis_status",
+    "verification_basis",
+    "ground_truth_status",
+    "limitations",
+    "alternative_explanations",
+    "alternatives_status",
+    "review_required",
+    "review_status"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "enum": ["1.0.0"],
+      "description": "Hypothesis Contract Version. Must be strictly 1.0.0."
+    },
+    "hypothesis_id": {
+      "type": "string",
+      "pattern": "^hyp_[a-f0-9]{32}$",
+      "description": "Deterministic or synthetic 128-bit identifier with hyp_ domain prefix."
+    },
+    "hypothesis_kind": {
+      "type": "string",
+      "enum": [
+        "COMMUNICATION_CONTEXT_CANDIDATE",
+        "CONSISTENCY_REVIEW_CANDIDATE",
+        "VERIFIABILITY_REVIEW_CANDIDATE"
+      ],
+      "description": "Strictly non-diagnostic candidate category for manual human review."
+    },
+    "hypothesis_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "Neutral statement of the candidate hypothesis for human evaluation."
+    },
+    "evidence_msgs": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Primary message anchors grounding the observations and hypothesis.",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_type",
+          "chat_id",
+          "message_id",
+          "evidence_id",
+          "source_hash"
+        ],
+        "properties": {
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "telegram_desktop_json",
+              "synthetic_test_case"
+            ]
+          },
+          "chat_id": {
+            "type": ["string", "integer"]
+          },
+          "message_id": {
+            "type": ["string", "integer"]
+          },
+          "evidence_id": {
+            "type": "string",
+            "pattern": "^ev_([a-fA-F0-9]{16}|[a-fA-F0-9]{32})$"
+          },
+          "source_hash": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "text_excerpt": {
+            "type": ["string", "null"]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "observation_refs": {
+      "type": "array",
+      "minItems": 1,
+      "description": "References to verified or unverified observation contracts supporting this candidate.",
+      "items": {
+        "type": "string",
+        "pattern": "^obs_([a-fA-F0-9]{16}|[a-fA-F0-9]{32})$"
+      }
+    },
+    "origin": {
+      "type": "object",
+      "required": ["origin_type"],
+      "properties": {
+        "origin_type": {
+          "type": "string",
+          "enum": [
+            "SYNTHETIC_MANUAL_REVIEW",
+            "HUMAN_EXPERT_ANNOTATION",
+            "RULE_BASED_CANDIDATE"
+          ]
+        },
+        "created_by_task": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "hypothesis_status": {
+      "type": "string",
+      "enum": ["UNVERIFIED"],
+      "description": "Status of the hypothesis. Strictly UNVERIFIED at this schema stage."
+    },
+    "verification_basis": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Documentation of the empirical conditions or human evidence required for verification."
+    },
+    "ground_truth_status": {
+      "type": "string",
+      "enum": ["UNAVAILABLE"],
+      "description": "Status of external ground truth. Strictly UNAVAILABLE in conversational messaging."
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Mandatory list of epistemic, cultural, linguistic, or situational limitations."
+    },
+    "alternative_explanations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Plausible alternative explanations for the observed communication patterns."
+    },
+    "alternatives_status": {
+      "type": "string",
+      "enum": [
+        "NOT_ASSESSED",
+        "CANDIDATES_IDENTIFIED",
+        "EVALUATED"
+      ],
+      "description": "Status of the alternative explanations analysis."
+    },
+    "review_required": {
+      "type": "boolean",
+      "enum": [true],
+      "description": "Must be strictly true. Hypotheses cannot be accepted without human review."
+    },
+    "review_status": {
+      "type": "string",
+      "enum": ["PENDING"],
+      "description": "Status of human review. Must be strictly PENDING at candidate creation."
+    },
+    "reviewer": {
+      "type": ["object", "null"],
+      "properties": {
+        "reviewer_id": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "confidence_interval": {
+      "type": "null",
+      "description": "Numerical confidence intervals are prohibited; if present, must be strictly null."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,59 @@
+{
+  "name": "Project Engineering Workgroup",
+  "type": "public_supergroup",
+  "id": 98765432,
+  "messages": [
+    {
+      "id": 101,
+      "type": "service",
+      "date": "2026-11-11T09:00:00",
+      "date_unixtime": "1794380400",
+      "actor": "Admin Lead",
+      "actor_id": "user100",
+      "action": "invite_members",
+      "members": ["Charlie Dev", "Dana QA"],
+      "text": ""
+    },
+    {
+      "id": 102,
+      "type": "message",
+      "date": "2026-11-11T09:05:00",
+      "date_unixtime": "1794380700",
+      "from": "Admin Lead",
+      "from_id": "user100",
+      "text": "Коллеги, доброе утро! Начинаем синхронизацию по релизу v1.4.0."
+    },
+    {
+      "id": 103,
+      "type": "message",
+      "date": "2026-11-11T09:06:12",
+      "date_unixtime": "1794380772",
+      "from": "Charlie Dev",
+      "from_id": "user200",
+      "reply_to_message_id": 102,
+      "text": "Плюс, все юнит-тесты зелёные 🎯"
+    },
+    {
+      "id": 104,
+      "type": "message",
+      "date": "2026-11-11T09:07:30",
+      "date_unixtime": "1794380850",
+      "from": "Dana QA",
+      "from_id": "user300",
+      "file": "round_video/video_circle_01.mp4",
+      "media_type": "video_message",
+      "duration_seconds": 15,
+      "text": ""
+    },
+    {
+      "id": 105,
+      "type": "message",
+      "date": "2026-11-11T09:08:00",
+      "date_unixtime": "1794380880",
+      "from": "Charlie Dev",
+      "from_id": "user200",
+      "reply_to_message_id": 99999,
+      "text": "Ответ на удалённое сообщение (orphan reply target test)."
+    }
+  ]
+}

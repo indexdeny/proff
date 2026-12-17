@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://psychopassport.local/schemas/review_access_preflight.schema.json",
+  "title": "ReviewAccessPreflight",
+  "description": "Preconditions specification for human review access under Phase 7 governance. Verifies references, source scope, and cryptographic digests without granting access or executing decisions.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "preflight_request_id",
+    "review_decision_request_ref",
+    "review_item_ref",
+    "related_report_ref",
+    "source_dataset_ref",
+    "source_manifest_sha256",
+    "evidence_refs",
+    "reviewer_identity_status",
+    "authorization_status",
+    "consent_status",
+    "preflight_status",
+    "access_effect",
+    "publication_effect"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "enum": ["1.0.0"],
+      "description": "Review Access Preflight Contract Version. Strictly 1.0.0."
+    },
+    "preflight_request_id": {
+      "type": "string",
+      "pattern": "^pre_[a-f0-9]{32}$",
+      "description": "Deterministic preflight identifier with pre_ prefix and 128-bit hex digest."
+    },
+    "review_decision_request_ref": {
+      "type": "string",
+      "pattern": "^req_[a-f0-9]{32}$",
+      "description": "Opaque reference to associated Review Decision Request."
+    },
+    "review_item_ref": {
+      "type": "string",
+      "pattern": "^ritem_[a-f0-9]{32}$",
+      "description": "Opaque reference to the queued review item in review_queue.json."
+    },
+    "related_report_ref": {
+      "type": "string",
+      "pattern": "^rep_[a-f0-9]{32}$",
+      "description": "Opaque reference to the associated draft report."
+    },
+    "source_dataset_ref": {
+      "type": "object",
+      "description": "Provenance pointer to source chat and source fixture hash.",
+      "required": [
+        "chat_id",
+        "source_hash"
+      ],
+      "properties": {
+        "chat_id": {
+          "type": ["string", "integer"],
+          "description": "Chat identifier from source export."
+        },
+        "source_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Cryptographic SHA-256 hash of exact source fixture bytes."
+        },
+        "source_file": {
+          "type": "string",
+          "description": "Human-readable source fixture filename."
+        },
+        "message_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Count of messages in source export."
+        }
+      },
+      "additionalProperties": false
+    },
+    "source_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Cryptographic SHA-256 hash of the source dataset manifest.json."
+    },
+    "evidence_refs": {
+      "type": "array",
+      "description": "Verifiable evidence anchor references grounding this preflight evaluation.",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^ev_([a-fA-F0-9]{16}|[a-fA-F0-9]{32})$"
+      }
+    },
+    "reviewer_identity_status": {
+      "type": "string",
+      "enum": ["NOT_ESTABLISHED"],
+      "description": "Identity assurance status of reviewer. Strictly NOT_ESTABLISHED in preflight contract."
+    },
+    "authorization_status": {
+      "type": "string",
+      "enum": ["NOT_VERIFIED"],
+      "description": "Reviewer authorization status. Strictly NOT_VERIFIED in preflight contract."
+    },
+    "consent_status": {
+      "type": "string",
+      "enum": ["NOT_ASSESSED"],
+      "description": "Participant consent status. Strictly NOT_ASSESSED in preflight contract."
+    },
+    "preflight_status": {
+      "type": "string",
+      "enum": ["PENDING"],
+      "description": "Preflight evaluation lifecycle status. Strictly PENDING."
+    },
+    "access_effect": {
+      "type": "string",
+      "enum": ["NONE"],
+      "description": "Immediate access effect. Strictly NONE; does not grant data disclosure."
+    },
+    "publication_effect": {
+      "type": "string",
+      "enum": ["NONE"],
+      "description": "Immediate publication effect. Strictly NONE; does not alter report draft status."
+    }
+  },
+  "additionalProperties": false
+}
+

@@ -1,0 +1,66 @@
+{
+  "name": "Synthetic RU-UA Dialogue Variant C - Sparse and Service Events",
+  "type": "personal_chat",
+  "id": 999000203,
+  "messages": [
+    {
+      "id": 301,
+      "type": "service",
+      "date": "2026-11-12T11:00:00",
+      "date_unixtime": "1794474000",
+      "actor": "Дмитрий Кузнецов",
+      "actor_id": "user_synth_vc_01",
+      "action": "phone_call",
+      "duration": 45,
+      "text": ""
+    },
+    {
+      "id": 302,
+      "type": "message",
+      "date": "2026-11-12T11:02:00",
+      "date_unixtime": "1794474120",
+      "from": "Дмитрий Кузнецов",
+      "from_id": "user_synth_vc_01",
+      "text": "Алло? Перезвони мне, пожалуйста."
+    },
+    {
+      "id": 303,
+      "type": "message",
+      "date": "2026-11-12T11:05:00",
+      "date_unixtime": "1794474300",
+      "from": "Анна Мороз",
+      "from_id": "user_synth_vc_02",
+      "reply_to_message_id": 302,
+      "text": "?"
+    },
+    {
+      "id": 304,
+      "type": "service",
+      "date": "2026-11-12T11:10:00",
+      "date_unixtime": "1794474600",
+      "actor": "Анна Мороз",
+      "actor_id": "user_synth_vc_02",
+      "action": "pin_message",
+      "message_id": 302,
+      "text": ""
+    },
+    {
+      "id": 305,
+      "type": "message",
+      "date": "2026-11-12T11:15:00",
+      "date_unixtime": "1794474900",
+      "from": "Дмитрий Кузнецов",
+      "from_id": "user_synth_vc_01",
+      "text": ""
+    },
+    {
+      "id": 306,
+      "type": "message",
+      "date": "2026-11-12T11:20:00",
+      "date_unixtime": "1794475200",
+      "from": "Анна Мороз",
+      "from_id": "user_synth_vc_02",
+      "text": "Я на важной встрече в городе Днепр, освобожусь позже."
+    }
+  ]
+}

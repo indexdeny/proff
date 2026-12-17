@@ -9,6 +9,7 @@
 
 # Python virtual environments and caches
 .venv/
+.venv_stt/
 venv/
 ENV/
 env/
@@ -35,9 +36,18 @@ Thumbs.db
 desktop.ini
 
 # Raw case communications, Telegram exports, and sensitive payload isolation
+/tg_save/
+/tg_saves/
+/tg saves/
 tg_save/
+tg_saves/
+tg saves/
 cases/
 transcripts/
+/inputs/tg_pub_data/
+/inputs/TG pub data/
+inputs/tg_pub_data/**
+inputs/TG pub data/**
 *.ogg
 *.opus
 *.mp3
@@ -52,12 +62,15 @@ transcripts/
 *.webm
 
 # Inputs staging and raw exports (preserve structural .gitkeep only)
+/inputs/raw_exports/**
 inputs/raw_exports/**
 !inputs/raw_exports/.gitkeep
+/inputs/source_staging/**
 inputs/source_staging/**
 !inputs/source_staging/.gitkeep
 inputs/reference_library/pdf/**
 inputs/reference_library/extracted_text/**
+inputs/reference_library/originals/**
 
 # Outputs (preserve explanatory README only)
 outputs/**
@@ -67,4 +80,6 @@ outputs/**
 *.zip
 *_BACKUP.zip
 project_state/tasks/**/R0_BACKUP.zip
+project_state/tasks/**/CANONICAL_PROVENANCE_GRAPH*.jsonl
+
 

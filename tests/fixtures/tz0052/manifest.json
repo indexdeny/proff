@@ -1,0 +1,7 @@
+{
+  "tests/fixtures/tz0052/synthetic_review_decisions.json": {
+    "sha256": "4DCB44D9E6970AB226A6D69894C62024DBE7645991D5477A073C62DBBC4CD486",
+    "size_bytes": 1902,
+    "name": "Synthetic Review Decisions Variant A - Explicit Contradiction Evaluation"
+  }
+}

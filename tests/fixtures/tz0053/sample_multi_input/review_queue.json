@@ -1,0 +1,41 @@
+{
+  "contract_version": "1.1.0",
+  "queue_id": "revq_937e21a4f02b4d1983c2149b1e779a55",
+  "related_report_id": "rep_d41d8cd98f00b204e9800998ecf8427e",
+  "total_pending_count": 3,
+  "pending_items": [
+    {
+      "review_item_id": "ritem_11111111111111111111111111111111",
+      "related_report_id": "rep_d41d8cd98f00b204e9800998ecf8427e",
+      "related_hypothesis_id": "hyp_11111111111111111111111111111111",
+      "hypothesis_kind": "COMMUNICATION_CONTEXT_CANDIDATE",
+      "review_required": true,
+      "review_status": "PENDING",
+      "evidence_refs": [
+        "ev_53cdf7d494e82361566c131ae61b4bbc"
+      ]
+    },
+    {
+      "review_item_id": "ritem_22222222222222222222222222222222",
+      "related_report_id": "rep_d41d8cd98f00b204e9800998ecf8427e",
+      "related_hypothesis_id": "hyp_22222222222222222222222222222222",
+      "hypothesis_kind": "CONSISTENCY_REVIEW_CANDIDATE",
+      "review_required": true,
+      "review_status": "PENDING",
+      "evidence_refs": [
+        "ev_418a7d18b7ea0353b77de360e74de44e"
+      ]
+    },
+    {
+      "review_item_id": "ritem_33333333333333333333333333333333",
+      "related_report_id": "rep_d41d8cd98f00b204e9800998ecf8427e",
+      "related_hypothesis_id": "hyp_33333333333333333333333333333333",
+      "hypothesis_kind": "VERIFIABILITY_REVIEW_CANDIDATE",
+      "review_required": true,
+      "review_status": "PENDING",
+      "evidence_refs": [
+        "ev_54deaa4b9a4279fb29b7f3d80a7f7888"
+      ]
+    }
+  ]
+}

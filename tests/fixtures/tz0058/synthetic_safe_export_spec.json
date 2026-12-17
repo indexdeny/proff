@@ -1,0 +1,30 @@
+{
+  "spec_version": "1.0.0",
+  "allowed_directories": [
+    "governance",
+    "pipeline",
+    "project_state/structure",
+    "project_state/tools",
+    "specifications",
+    "tests"
+  ],
+  "allowed_extensions": [
+    ".py",
+    ".json",
+    ".csv",
+    ".md",
+    ".yaml",
+    ".yml",
+    ".ps1",
+    ".txt",
+    ".gitignore"
+  ],
+  "denied_patterns": [
+    "tg_save",
+    "tg_saves",
+    "inputs/raw_exports",
+    "inputs/tg_pub_data",
+    ".git",
+    "outputs/staging"
+  ]
+}

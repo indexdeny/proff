@@ -1,0 +1,8 @@
+{
+  "segment_id": "SEG-ERR-001",
+  "start_seconds": 15.4,
+  "end_seconds": 10.2,
+  "text": "Ошибка во времени сегмента",
+  "expected_action": "REJECT_SEGMENT",
+  "reason": "Invalid timestamps: start_time exceeds end_time"
+}

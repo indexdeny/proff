@@ -1,0 +1,7 @@
+{
+  "test_id": "TEST-LEAK-001",
+  "target_path": "project_state/tasks/TZ-0064-jora-multimodal-access-and-intake/LEAKED_TRANSCRIPT.md",
+  "content": "# Leaked Private Transcript\nSpeaker: +380509999999\nText: Привет, перевел тебе деньги",
+  "expected_action": "REJECT",
+  "reason": "Violates INV-64-22 (no private media or transcripts committed to Git)"
+}

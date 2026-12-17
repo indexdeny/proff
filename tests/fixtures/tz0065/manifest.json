@@ -1,0 +1,35 @@
+{
+  "manifest_version": "1.0.0",
+  "task_id": "TZ-0065-jora-owner-attestation-metadata-inventory",
+  "fixture_count": 7,
+  "fixtures": {
+    "valid_metadata_attestation.json": {
+      "sha256": "F84FF544109FD247970B04C440153C167F726366A531CA525EEA9F73174A8FFC",
+      "description": "Valid owner attestation authorizing metadata-only inspection for jora"
+    },
+    "missing_confirmation_attestation.json": {
+      "sha256": "B9C26D88E9AA78BE74EE85465E7555A2120441C7AF630DEAA696E944CB635E9F",
+      "description": "Attestation artifact lacking CONFIRMED status"
+    },
+    "expired_metadata_attestation.json": {
+      "sha256": "C56DC7670BEA22A47995CADB42692C1324A332EF1754AABB9E80611A54EDA3AA",
+      "description": "Attestation artifact whose validity period has expired"
+    },
+    "wrong_candidate_attestation.json": {
+      "sha256": "114736419273D23411F0656D3EB959CC70A99003BAB3B5263939D1B31FA0478A",
+      "description": "Attestation artifact referencing unauthorized foreign candidate"
+    },
+    "scope_escalation_attestation.json": {
+      "sha256": "C487CFF005E6B7A5E0FA29E6AC199C1F61E56353F23F8A590513BB417205F96E",
+      "description": "Attestation artifact attempting scope escalation to content operations"
+    },
+    "synthetic_metadata_inventory_entry.json": {
+      "sha256": "3D5A911866B6CE5710B8FFC8251F8B56CB90E026810899F72686F6390DFDC4E1",
+      "description": "Synthetic raw inventory item containing sensitive PII identifier in filename"
+    },
+    "synthetic_interpreter_census.json": {
+      "sha256": "F7626153759565B5B63BA11112BB2CAF7E2C3D2E76E7821CDDAA9D6980D2BD94",
+      "description": "Synthetic multi-interpreter matrix for availability and version variance tests"
+    }
+  }
+}

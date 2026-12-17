@@ -3,7 +3,7 @@
 **Project:** PsychoPassport Engine (`proff`)  
 **Governance:** PGSM v1.0.0  
 **Structure Version:** v1.0.0  
-**Canonical Write Boundary:** `C:\Users\candy\Desktop\lil_projects\proff`
+**Canonical Write Boundary:** `<PROJECT_ROOT>`
 
 ---
 
@@ -22,7 +22,7 @@ Any agent operating in this workspace MUST follow this deterministic startup seq
 
 ## 2. Workspace Invariants
 
-1. **Boundary Lockdown**: The only authorized write root is `C:\Users\candy\Desktop\lil_projects\proff`. Traversal across symlinks, reparse points, or junctions outside this root is strictly forbidden.
+1. **Boundary Lockdown**: The only authorized write root is `<PROJECT_ROOT>`. Traversal across symlinks, reparse points, or junctions outside this root is strictly forbidden.
 2. **Single Source of Truth**: `project_state/CURRENT_STATE.md` is the only live status authority. No parallel status files (`STATUS.md`, `HANDOFF_SNAPSHOT.md`) may be created.
 3. **Non-Destructive Operations**: Pre-existing files and original evidence are immutable. Never delete, overwrite, or clobber existing source files or prior PGSM history snapshots.
 4. **Strict Privacy & Data Containment**: Raw case exports (`tg_save/`, `inputs/raw_exports/`), audio/video files, personal communications, and credentials are never tracked in Git and never sent over public networks.

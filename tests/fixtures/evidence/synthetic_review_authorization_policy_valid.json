@@ -1,0 +1,18 @@
+{
+  "contract_version": "1.0.0",
+  "policy_id": "pol_112233445566778899aabbccddeeff00",
+  "policy_name": "Phase 7 Default-Deny Review Authorization Policy",
+  "default_access": "DENY",
+  "real_authentication_enabled": false,
+  "authorization_execution_enabled": false,
+  "consent_verification_enabled": false,
+  "human_decision_execution_enabled": false,
+  "external_publication_enabled": false,
+  "production_methods_activated": 0,
+  "access_effect": "NONE",
+  "provenance": {
+    "created_by_task": "TZ-0020-human-review-authorization-preconditions",
+    "governance_standard": "PGSM v1.0.0"
+  }
+}
+

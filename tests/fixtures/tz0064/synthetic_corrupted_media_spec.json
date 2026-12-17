@@ -1,0 +1,7 @@
+{
+  "attachment_id": "ATT-CORRUPT-001",
+  "filename": "broken_recording.ogg",
+  "raw_header_hex": "0000000000",
+  "expected_action": "REJECT_MEDIA",
+  "reason": "Invalid or truncated container header"
+}

@@ -1,0 +1,22 @@
+{
+  "tests/fixtures/tz0053/synthetic_multi_item_decisions.json": {
+    "sha256": "F862AE9AEDE7B7969050270F8A204029F79F47E4F51B5025E637DA712AF07DF2",
+    "size_bytes": 3330,
+    "name": "synthetic_multi_item_decisions.json"
+  },
+  "tests/fixtures/tz0053/sample_multi_input/review_queue.json": {
+    "sha256": "72B45D36DC6D4A9510D9AB0902D23DF43CAA3179B94692AF865BBC3580CFAED0",
+    "size_bytes": 1464,
+    "name": "sample_multi_input/review_queue.json"
+  },
+  "tests/fixtures/tz0053/sample_multi_input/evidence_index.jsonl": {
+    "sha256": "16FF6E073D418D982916A6422C13AC61C6CAD7C93EFF7CB5D7E82DCC4B36D00A",
+    "size_bytes": 1687,
+    "name": "sample_multi_input/evidence_index.jsonl"
+  },
+  "tests/fixtures/tz0053/sample_multi_input/report_draft.json": {
+    "sha256": "7445FF46C690DB7A56AAEB7F368E5D7A7908884FCA11E43322B87D2ABD07252E",
+    "size_bytes": 2108,
+    "name": "sample_multi_input/report_draft.json"
+  }
+}

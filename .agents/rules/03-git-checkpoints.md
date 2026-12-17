@@ -1,13 +1,13 @@
 # Workspace Rule: Git Version Control & Checkpoint Verification
 
-**Scope:** `C:\Users\candy\Desktop\lil_projects\proff` and all subdirectories  
+**Scope:** `<PROJECT_ROOT>` and all subdirectories  
 **Enforcement:** Mandatory / Always-On  
 
 ---
 
 ## 1. Pre-Operation Verification
 
-1. **Boundary Confinement**: Before performing any Git operation, verify that `git rev-parse --show-toplevel` resolves precisely to `C:\Users\candy\Desktop\lil_projects\proff`. Operating on ancestor or nested repositories is forbidden.
+1. **Boundary Confinement**: Before performing any Git operation, verify that `git rev-parse --show-toplevel` resolves precisely to `<PROJECT_ROOT>`. Operating on ancestor or nested repositories is forbidden.
 2. **Selective Staging**: Never execute blanket staging (`git add -A` or `git add .`). All staged files must be explicitly specified and validated against `FILE_CLASSIFICATION.md`.
 
 ## 2. Security & Data Protection Invariants

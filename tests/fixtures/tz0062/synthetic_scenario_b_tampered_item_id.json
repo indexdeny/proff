@@ -1,0 +1,28 @@
+{
+  "contract_version": "1.0.0",
+  "review_session_id": "ses_tz0062_scen_b_fixture",
+  "related_report_id": "rep_d41d8cd98f00b204e9800998ecf8427e",
+  "synthetic_run_id": "run_00000000000000000000000000000000",
+  "reviewer_identity": {
+    "reviewer_role": "LOCAL_HUMAN_OPERATOR",
+    "reviewer_name": "Reviewer_Alex_Scenario_B",
+    "attestation_status": "SELF_DECLARED_HUMAN_INPUT_UNVERIFIED",
+    "verification_method": "LOCAL_CLI_INSPECTION"
+  },
+  "decisions": [
+    {
+      "decision_id": "dec_scen_b_fixture_001",
+      "review_item_id": "ritem_unknown_9999999999999999",
+      "related_hypothesis_id": "hyp_11111111111111111111111111111111",
+      "decision": "ACCEPT_FOR_SYNTHETIC_REVIEW",
+      "schema_disposition": "MAINTAIN_UNVERIFIED",
+      "reviewer_notes": "Decision referencing unknown item",
+      "evaluation_timestamp": "2026-11-18T20:54:00Z"
+    }
+  ],
+  "conservation_accounting": {
+    "total_items": 3,
+    "decided_items": 1,
+    "pending_items": 2
+  }
+}

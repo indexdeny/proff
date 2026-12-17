@@ -1,0 +1,8 @@
+{
+  "task_id": "TZ-0057-git-private-data-isolation",
+  "contract_version": "1.0.0",
+  "fixtures": [
+    "synthetic_privacy_policy.json",
+    "synthetic_corrupted_audit.json"
+  ]
+}

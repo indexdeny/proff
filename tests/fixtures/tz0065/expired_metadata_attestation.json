@@ -1,0 +1,9 @@
+{
+  "candidate_id": "jora",
+  "scope": "METADATA_ONLY",
+  "owner_confirmation": "CONFIRMED",
+  "permitted_operations": ["count_files"],
+  "prohibited_operations": ["read_messages"],
+  "attested_at_utc": "2026-10-01T00:00:00Z",
+  "valid_until_utc": "2026-11-01T00:00:00Z"
+}

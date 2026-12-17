@@ -1,0 +1,27 @@
+{
+  "contract_version": "1.0.0",
+  "request_id": "req_112233445566778899aabbccddeeff00",
+  "review_item_id": "ritem_aea38be757b54afa91644ac934265ea2",
+  "related_report_id": "rep_390c5465f0df52f9e39dcd9cc377bff9",
+  "related_hypothesis_id": "hyp_bcd69bffadda8e50a47faa017b4249a8",
+  "review_queue_contract_version": "1.1.0",
+  "queue_id": "revq_cfd7db41c79b9e5fce6480a718273226",
+  "source_dataset_ref": {
+    "chat_id": 12345678,
+    "source_hash": "5f14564b1207587b9f5c9a3db0364c98177a7f89a27488169aa247ea963e1159",
+    "source_file": "synthetic_direct_1to1.json",
+    "message_count": 6
+  },
+  "evidence_refs": [
+    "ev_c21de6b695ff94db"
+  ],
+  "requested_action": "REQUEST_HUMAN_INSPECTION",
+  "review_scope": "COMMUNICATION_CONTEXT",
+  "review_required": true,
+  "evidence_availability": "ANCHORED_EVIDENCE_AVAILABLE",
+  "authorization_status": "NOT_VERIFIED",
+  "execution_status": "NOT_EXECUTED",
+  "publication_effect": "NONE",
+  "review_status": "PENDING",
+  "report_status": "DRAFT"
+}

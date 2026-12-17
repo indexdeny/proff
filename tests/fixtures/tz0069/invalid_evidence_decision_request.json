@@ -1,0 +1,23 @@
+{
+  "contract_version": "1.0.0",
+  "review_session_id": "ses_synth_tz0069_test",
+  "related_report_id": "rep_2ef7c0c16999a099f4d1e23f03b5f903",
+  "synthetic_run_id": "run_a9ddd9823a44a0c81da56ae56eef6a0f",
+  "reviewer_identity": {
+    "reviewer_role": "INDEPENDENT_HUMAN_REVIEWER",
+    "reviewer_name": "SYNTHETIC_TEST_REVIEWER",
+    "attestation_status": "SELF_DECLARED_HUMAN_INPUT_UNVERIFIED"
+  },
+  "decisions": [
+    {
+      "review_item_id": "ritem_291ded47b5f0ed011911be36e5ce5bcc",
+      "related_hypothesis_id": "hyp_b32ce9da700abc9bc7a9ae64989ff6da",
+      "evidence_refs": [
+        "ev_nonexistent_anchor_99999999999"
+      ],
+      "reviewer_disposition": "ACCEPT_FOR_SYNTHETIC_REVIEW",
+      "reviewer_notes": "Attempting unanchored fabricated evidence binding.",
+      "evaluation_timestamp": "2026-11-19T13:00:00Z"
+    }
+  ]
+}

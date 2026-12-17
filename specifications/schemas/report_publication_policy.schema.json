@@ -1,0 +1,91 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://psychopassport.local/schemas/report_publication_policy.schema.json",
+  "title": "ReportPublicationPolicy",
+  "description": "Governing schema defining publication constraints, safety invariants, and authorization boundaries for PsychoPassport reports.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "policy_id",
+    "policy_name",
+    "publication_scope",
+    "allowed_report_statuses",
+    "allowed_review_statuses",
+    "allow_automated_approval",
+    "allow_external_publication",
+    "allow_human_decision_execution",
+    "production_methods_activated",
+    "provenance"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "enum": ["1.0.0"],
+      "description": "Publication Policy Contract Version. Strictly 1.0.0."
+    },
+    "policy_id": {
+      "type": "string",
+      "pattern": "^pol_[a-f0-9]{32}$",
+      "description": "Deterministic identifier derived from policy content with pol_ prefix."
+    },
+    "policy_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable designation of the publication policy."
+    },
+    "publication_scope": {
+      "type": "string",
+      "enum": ["LOCAL_SYNTHETIC"],
+      "description": "Authorized publication target scope. Only local synthetic targets allowed in PH-07."
+    },
+    "allowed_report_statuses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["DRAFT"]
+      },
+      "description": "Allowed report publication statuses. Strictly DRAFT; FINAL is prohibited."
+    },
+    "allowed_review_statuses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["PENDING"]
+      },
+      "description": "Allowed review queue statuses. Strictly PENDING; APPROVED is prohibited."
+    },
+    "allow_automated_approval": {
+      "type": "boolean",
+      "enum": [false],
+      "description": "Prohibits automated machine approval of speculative hypotheses."
+    },
+    "allow_external_publication": {
+      "type": "boolean",
+      "enum": [false],
+      "description": "Prohibits publishing or transmitting reports outside local Project Boundary."
+    },
+    "allow_human_decision_execution": {
+      "type": "boolean",
+      "enum": [false],
+      "description": "Prohibits automated execution of human decisions in current foundation phase."
+    },
+    "production_methods_activated": {
+      "type": "integer",
+      "enum": [0],
+      "description": "Enforces scientific release gate invariant: zero production analytical methods active."
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["created_by_task", "governance_standard"],
+      "properties": {
+        "created_by_task": { "type": "string", "minLength": 1 },
+        "governance_standard": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
+

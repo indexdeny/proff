@@ -1,0 +1,97 @@
+{
+  "task_id": "TZ-0066-jora-provenance-html-ingestion",
+  "generated_at": "2026-11-19T03:17:30+02:00",
+  "fixtures_count": 18,
+  "fixtures": {
+    "synthetic_attachments.html": {
+      "size_bytes": 1209,
+      "sha256": "bae36093916c895d7c6f4159a0857a16ec62e7e2617bd99a7701f1195c8954d5",
+      "description": "HTML export containing photo, voice, video and audio attachment references"
+    },
+    "synthetic_chronology_inversion_page1.html": {
+      "size_bytes": 387,
+      "sha256": "bbb37012846786dc225dec06d8119a2b830100270e09253c1a97e234d0f9e081",
+      "description": "Chronology test page 1 (later date)"
+    },
+    "synthetic_chronology_inversion_page2.html": {
+      "size_bytes": 409,
+      "sha256": "357e922e6dd267d332e09758c2b6c204433550ec800e36b39f71cbd3d4b2844b",
+      "description": "Chronology test page 2 (earlier date, triggering inversion warning)"
+    },
+    "synthetic_duplicate_ids.html": {
+      "size_bytes": 603,
+      "sha256": "78ea15723059f08a2ce87ae560b62bdfcbc23af326c7f518944dfff354039460",
+      "description": "HTML export containing duplicate message ID for collision detection"
+    },
+    "synthetic_embedded_js.html": {
+      "size_bytes": 503,
+      "sha256": "0415d9d0f6835b7a4c2d37e66bfd36eff8b4284e53f57db8bb5005f2aa6b0d5c",
+      "description": "HTML export with embedded JavaScript tags to verify safe execution suppression"
+    },
+    "synthetic_empty.html": {
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "description": "Completely empty 0-byte file to test fail-closed handling"
+    },
+    "synthetic_external_url.html": {
+      "size_bytes": 470,
+      "sha256": "1e51e100a0713838a879a6db464e961c58e3a2014ec17abb19dafc9bd94a4b52",
+      "description": "HTML export with external HTTP/HTTPS link to test zero-network boundary"
+    },
+    "synthetic_invalid_timestamp.html": {
+      "size_bytes": 403,
+      "sha256": "07038672bfccb991589dab07871c938523f475dc4aecd6ae57d3e88ecfa9f20c",
+      "description": "HTML export with unparseable timestamp to test unverified status assignment"
+    },
+    "synthetic_malformed.html": {
+      "size_bytes": 83,
+      "sha256": "9437863c82ec834f271f86b231446bd164ff78751f0266ee7145372b832f22ca",
+      "description": "Malformed HTML fragments to test controlled error handling"
+    },
+    "synthetic_missing_id.html": {
+      "size_bytes": 374,
+      "sha256": "176abd5361677f30a15567038aa9383aee0079cc269149456844d6de848189aa",
+      "description": "HTML message missing an id attribute to test unverified id assignment"
+    },
+    "synthetic_multipage_page1.html": {
+      "size_bytes": 804,
+      "sha256": "9d0721051ce51ab86381e19ac2e3b61974d1518e6e515a839afd99172c7a4284",
+      "description": "Multi-page export page 1 containing initial dialogue"
+    },
+    "synthetic_multipage_page2.html": {
+      "size_bytes": 716,
+      "sha256": "6005161c437bd0bf844ffe0e798166a62819eb2278280f69ac20a88889bbdcad",
+      "description": "Multi-page export page 2 containing continuation dialogue"
+    },
+    "synthetic_nested_formatting.html": {
+      "size_bytes": 632,
+      "sha256": "956bc2619efdb1589e2358ea67956bc2737c035b328b92f12a467940158c1450",
+      "description": "HTML message with deeply nested bold, italic, underline, and code formatting"
+    },
+    "synthetic_reply_reference.html": {
+      "size_bytes": 697,
+      "sha256": "5a80007f5163450bf0fbde46d4a0f162c08d27df32845457279043c3448ad27a",
+      "description": "HTML message containing reply anchor referencing prior message"
+    },
+    "synthetic_ru_ua_quotes.html": {
+      "size_bytes": 1047,
+      "sha256": "439a70ac32967551555f7f1ca36c11b4baa2d55ce97d848e6b4408a77cc2a97d",
+      "description": "HTML messages with Cyrillic (RU/UA) verbatim quotations and HTML entities"
+    },
+    "synthetic_service_message.html": {
+      "size_bytes": 265,
+      "sha256": "99f0cd9f25debc9fe27420b1c42c09dd1ad18c41cbb3d3313a33179821997810",
+      "description": "Telegram service event message for classification"
+    },
+    "synthetic_unsafe_traversal.html": {
+      "size_bytes": 447,
+      "sha256": "5ab372f5468eba75e25e738acee392c2e3603d0badd8fd9cdf874d1c448dfa55",
+      "description": "HTML message with path traversal links to test reference rejection"
+    },
+    "synthetic_valid_single_page.html": {
+      "size_bytes": 1040,
+      "sha256": "f0e32891ae3ceb2dc42ca70bdc45ca080c7d68dc590a540c2074a239b78e01ab",
+      "description": "Standard valid single-page Telegram Desktop HTML export"
+    }
+  }
+}

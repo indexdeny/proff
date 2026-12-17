@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://psychopassport.local/schemas/evidence_anchor.schema.json",
+  "title": "EvidenceAnchor",
+  "description": "Verifiable evidence anchor linking an observation to a specific normalized message in PsychoPassport Engine.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "evidence_id",
+    "source_ref",
+    "message_type",
+    "excerpt",
+    "text_representation",
+    "availability_status",
+    "provenance"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "enum": ["1.0.0", "1.1.0"]
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^ev_([a-fA-F0-9]{16}|[a-fA-F0-9]{32})$",
+      "description": "Deterministic identifier derived from SHA-256 of canonical source reference tuple (16-hex for v1.0.0, 32-hex for v1.1.0)."
+    },
+    "source_ref": {
+      "type": "object",
+      "description": "Canonical 4-tuple identifying the exact source message.",
+      "required": [
+        "source_sha256",
+        "chat_id",
+        "message_id",
+        "source_record_index"
+      ],
+      "properties": {
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "chat_id": {
+          "type": ["string", "integer"]
+        },
+        "message_id": {
+          "type": ["integer", "string"]
+        },
+        "source_record_index": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "message_type": {
+      "type": "string",
+      "enum": [
+        "text",
+        "rich_text",
+        "service",
+        "media",
+        "reply",
+        "empty",
+        "unsupported"
+      ]
+    },
+    "excerpt": {
+      "type": ["string", "null"],
+      "description": "Exact unaltered quote or structural reference from the source message."
+    },
+    "text_representation": {
+      "type": "string",
+      "enum": [
+        "text_plain",
+        "text_raw",
+        "structural_envelope"
+      ]
+    },
+    "availability_status": {
+      "type": "string",
+      "enum": [
+        "AVAILABLE",
+        "MISSING_SOURCE",
+        "INVALID_REFERENCE",
+        "UNVERIFIABLE"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "created_by_task",
+        "schema_version"
+      ],
+      "properties": {
+        "created_by_task": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

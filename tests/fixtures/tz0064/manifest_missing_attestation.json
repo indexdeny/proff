@@ -1,0 +1,9 @@
+{
+  "contract_version": "1.0.0",
+  "authorization_id": "DEC-JORA-64",
+  "target_candidate_id": "jora",
+  "owner_attestation_verified": false,
+  "metadata_inspection_authorized": false,
+  "content_intake_authorized": false,
+  "is_synthetic": true
+}

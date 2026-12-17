@@ -1,0 +1,24 @@
+{
+  "candidate_id": "jora",
+  "scope": "METADATA_ONLY",
+  "owner_confirmation": "CONFIRMED",
+  "permitted_operations": [
+    "count_files",
+    "count_directories",
+    "inspect_extensions",
+    "aggregate_sizes",
+    "classify_format_candidates"
+  ],
+  "prohibited_operations": [
+    "read_messages",
+    "parse_telegram_json",
+    "decode_images",
+    "read_exif",
+    "decode_audio",
+    "decode_video",
+    "transcribe_media",
+    "infer_personality"
+  ],
+  "attested_at_utc": "2026-11-19T00:00:00Z",
+  "valid_until_utc": "2026-12-19T00:00:00Z"
+}

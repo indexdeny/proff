@@ -1,13 +1,13 @@
 # Workspace Rule: Project Boundary & Discovery Enforcement
 
-**Scope:** `C:\Users\candy\Desktop\lil_projects\proff` and all subdirectories  
+**Scope:** `<PROJECT_ROOT>` and all subdirectories  
 **Enforcement:** Mandatory / Always-On  
 
 ---
 
 ## 1. Canonical Write Boundary
 
-1. **Strict Root Lockdown**: The sole authorized filesystem write root is `C:\Users\candy\Desktop\lil_projects\proff`. Writing to ancestor directories, user profile configurations (`~/.gemini/`), global IDE settings, or any location outside this root is strictly prohibited.
+1. **Strict Root Lockdown**: The sole authorized filesystem write root is `<PROJECT_ROOT>`. Writing to ancestor directories, user profile configurations (`~/.gemini/`), global IDE settings, or any location outside this root is strictly prohibited.
 2. **Anti-Traversal & Link Invariant**: Traversal, redirection, or writes across NTFS junctions, symlinks, reparse points, or relative dot-paths (`../`) leading outside the canonical project root are forbidden.
 
 ## 2. Discovery Precedence

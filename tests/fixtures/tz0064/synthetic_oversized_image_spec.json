@@ -1,0 +1,8 @@
+{
+  "attachment_id": "ATT-IMG-002",
+  "filename": "huge_panorama.jpg",
+  "size_bytes": 35000000,
+  "megapixels": 32.5,
+  "expected_action": "LIMIT_REJECT",
+  "reason": "Image size exceeds 25 MiB cap or 16 MP resolution limit"
+}

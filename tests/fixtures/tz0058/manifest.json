@@ -1,0 +1,18 @@
+{
+  "manifest_version": "1.0.0",
+  "task_id": "TZ-0058-git-publication-boundary-assurance",
+  "created_at": "2026-11-18T18:24:00+02:00",
+  "governing_standard": "PGSM v1.0.0",
+  "fixtures": [
+    {
+      "name": "synthetic_safe_export_spec.json",
+      "description": "Synthetic allowlist specification for clean-snapshot export testing",
+      "sensitivity": "PUBLIC_SYNTHETIC"
+    },
+    {
+      "name": "synthetic_malformed_audit.json",
+      "description": "Synthetic corrupted JSON output to test hook fail-closed parsing logic",
+      "sensitivity": "PUBLIC_SYNTHETIC"
+    }
+  ]
+}

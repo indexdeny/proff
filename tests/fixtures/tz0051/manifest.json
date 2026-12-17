@@ -1,0 +1,30 @@
+{
+  "tests/fixtures/tz0051\\synthetic_dialogue_variant_a.json": {
+    "sha256": "A9DDD9823A44A0C81DA56AE56EEF6A0F4E44FEF736E6CD6F01F5194EF4189CF6",
+    "size_bytes": 2246,
+    "message_count": 6,
+    "name": "Synthetic RU-UA Dialogue Variant A - Explicit Contradiction",
+    "chat_id": 999000201
+  },
+  "tests/fixtures/tz0051\\synthetic_dialogue_variant_b.json": {
+    "sha256": "C28E860DDDE3EA74FE69D47BDF66CC4B46F0A483EF4CE36EFCF6A126F59C3BCC",
+    "size_bytes": 2236,
+    "message_count": 6,
+    "name": "Synthetic RU-UA Dialogue Variant B - Consistent Statements",
+    "chat_id": 999000202
+  },
+  "tests/fixtures/tz0051\\synthetic_dialogue_variant_c.json": {
+    "sha256": "DB320489D6FD3C89504E3DA3CB631220B6C701FF1EB0D1E7A6B54A7EBEF486D2",
+    "size_bytes": 1802,
+    "message_count": 6,
+    "name": "Synthetic RU-UA Dialogue Variant C - Sparse and Service Events",
+    "chat_id": 999000203
+  },
+  "tests/fixtures/tz0051\\synthetic_dialogue_variant_d.json": {
+    "sha256": "9B163842586077DEAC0C89BB362F288784570B891CB00B29472D3FA85628951D",
+    "size_bytes": 2352,
+    "message_count": 5,
+    "name": "Synthetic RU-UA Dialogue Variant D - Reordered Non-Sequential IDs",
+    "chat_id": 999000204
+  }
+}

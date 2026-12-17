@@ -1,0 +1,68 @@
+#!/bin/sh
+# PsychoPassport Engine Git Privacy Pre-Push Hook (TZ-0058)
+# Prevents accidental push to remote if private data, sensitive metadata, or unverified history exists.
+# Invariant: Portable Python resolution, fail-closed on missing interpreter or audit script.
+
+AUDIT_SCRIPT="project_state/tools/audit_git_private_paths.py"
+if [ ! -f "$AUDIT_SCRIPT" ]; then
+    echo "[PRE-PUSH-GUARD ERROR] Security audit script '$AUDIT_SCRIPT' not found. Failing closed." >&2
+    exit 1
+fi
+
+PYTHON_CMD=""
+
+if [ -n "$HOME" ] && [ -f "$HOME/AppData/Local/google-cloud-sdk/platform/bundledpython/python.exe" ]; then
+    CANDIDATE="$HOME/AppData/Local/google-cloud-sdk/platform/bundledpython/python.exe"
+    if "$CANDIDATE" -c 'import sys' >/dev/null 2>&1; then
+        PYTHON_CMD="$CANDIDATE"
+    fi
+fi
+
+if [ -z "$PYTHON_CMD" ] && [ -n "$LOCALAPPDATA" ] && [ -f "$LOCALAPPDATA/google-cloud-sdk/platform/bundledpython/python.exe" ]; then
+    CANDIDATE="$LOCALAPPDATA/google-cloud-sdk/platform/bundledpython/python.exe"
+    if "$CANDIDATE" -c 'import sys' >/dev/null 2>&1; then
+        PYTHON_CMD="$CANDIDATE"
+    fi
+fi
+
+if [ -z "$PYTHON_CMD" ]; then
+    for cand in python3 python py; do
+        if command -v "$cand" >/dev/null 2>&1; then
+            if "$cand" -c 'import sys' >/dev/null 2>&1; then
+                PYTHON_CMD="$cand"
+                break
+            fi
+        fi
+    done
+fi
+
+if [ -z "$PYTHON_CMD" ]; then
+    for cand in "/c/Program Files/Python"*"/python.exe" "/c/Python"*"/python.exe"; do
+        if [ -f "$cand" ]; then
+            if "$cand" -c 'import sys' >/dev/null 2>&1; then
+                PYTHON_CMD="$cand"
+                break
+            fi
+        fi
+    done
+fi
+
+if [ -z "$PYTHON_CMD" ]; then
+    echo "[PRE-PUSH-GUARD ERROR] Functional Python interpreter not found. Failing closed." >&2
+    exit 1
+fi
+
+"$PYTHON_CMD" "$AUDIT_SCRIPT" --root "." --scope push --strict
+EXIT_CODE=$?
+
+if [ $EXIT_CODE -ne 0 ]; then
+    echo "" >&2
+    echo "================================================================================" >&2
+    echo "[PRE-PUSH REJECTED] Git push prohibited by PsychoPassport Privacy Safety Gate!" >&2
+    echo "Repository contains open privacy blockers (sensitive metadata, private history, or unverified remote)." >&2
+    echo "Push aborted under PROF-TZ-0058.md invariants." >&2
+    echo "================================================================================" >&2
+    exit 1
+fi
+
+exit 0

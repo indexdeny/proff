@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://psychopassport.local/schemas/observation.schema.json",
+  "title": "Observation",
+  "description": "Purely descriptive factual observation grounded in one or more verifiable evidence anchors.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "observation_id",
+    "observation_text",
+    "evidence_refs",
+    "observation_origin",
+    "verification_status",
+    "provenance"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "enum": ["1.0.0", "1.1.0"]
+    },
+    "observation_id": {
+      "type": "string",
+      "pattern": "^obs_([a-fA-F0-9]{16}|[a-fA-F0-9]{32})$",
+      "description": "Deterministic identifier derived from SHA-256 of observation text and sorted evidence refs (16-hex for v1.0.0, 32-hex for v1.1.0)."
+    },
+    "observation_text": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Factual descriptive observation statement. Must not contain psychological inferences, clinical diagnoses, or deception scores."
+    },
+    "evidence_refs": {
+      "type": "array",
+      "description": "List of deterministic evidence IDs grounding this observation.",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^ev_([a-fA-F0-9]{16}|[a-fA-F0-9]{32})$"
+      }
+    },
+    "observation_origin": {
+      "type": "string",
+      "enum": [
+        "synthetic_manual_annotation",
+        "structural_predicate_evaluator"
+      ]
+    },
+    "observation_category": {
+      "type": "string",
+      "enum": [
+        "MESSAGE_TEXT_PRESENT",
+        "REPLY_REFERENCE_PRESENT",
+        "MEDIA_REFERENCE_PRESENT",
+        "EXPLICIT_TIME_MENTION",
+        "NAMED_ENTITY_MENTION",
+        "STRUCTURAL_METADATA_PRESENT",
+        "UNVERIFIED_FREE_TEXT"
+      ]
+    },
+    "quoted_text": {
+      "type": "string",
+      "description": "Optional exact quote verified against referenced evidence anchor."
+    },
+    "chat_id": {
+      "type": ["string", "integer"],
+      "description": "Optional chat identifier for cross-chat isolation verification."
+    },
+    "named_entity": {
+      "type": "string",
+      "description": "Optional named entity token for NAMED_ENTITY_MENTION category predicate."
+    },
+    "time_mention": {
+      "type": "string",
+      "description": "Optional explicit time token (e.g. HH:MM) for EXPLICIT_TIME_MENTION category predicate."
+    },
+    "source_reference_status": {
+      "type": "string",
+      "enum": [
+        "VALID",
+        "INVALID",
+        "UNRESOLVED"
+      ]
+    },
+    "quote_integrity_status": {
+      "type": "string",
+      "enum": [
+        "MATCH",
+        "MISMATCH",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "claim_verification_status": {
+      "type": "string",
+      "enum": [
+        "VERIFIED",
+        "CLAIM_UNVERIFIED",
+        "REJECTED"
+      ]
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "VERIFIED",
+        "UNVERIFIED",
+        "CLAIM_UNVERIFIED",
+        "REJECTED"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "created_by_task",
+        "schema_version"
+      ],
+      "properties": {
+        "created_by_task": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

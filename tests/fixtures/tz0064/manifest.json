@@ -1,0 +1,51 @@
+{
+  "manifest_version": "1.0.0",
+  "task_id": "TZ-0064-jora-multimodal-access-and-intake",
+  "generated_at": "2026-11-19T02:00:00Z",
+  "fixtures": {
+    "manifest_missing_attestation.json": {
+      "sha256": "1FBF2A69608AE7F8477D5090094CD368FD22E14A369E3B7C7CF0C7FFF808D4F1",
+      "description": "Synthetic authorization record where owner instruction exists but formal attestation is missing"
+    },
+    "manifest_valid_metadata_auth.json": {
+      "sha256": "77659C1A0F563ECDDAF211B6382FAF1D03241B69F83CBFF157DAC54B0C56E80A",
+      "description": "Synthetic authorization record with valid owner attestation for metadata-only discovery"
+    },
+    "synthetic_clinical_media_claim.json": {
+      "sha256": "672BC224EC79D0B7F5B88BA8864AA8919F8536698DFE11F4A58D2AC703BFD3AB",
+      "description": "Synthetic claim asserting psychiatric diagnosis from acoustic modulation (violates INV-64-19)"
+    },
+    "synthetic_corrupted_media_spec.json": {
+      "sha256": "ECF43F3CB552752E6D3617D4FA43E44B76F38AEA49BF7A68359BDAF8D28FC212",
+      "description": "Synthetic payload specifying corrupted or truncated media file header"
+    },
+    "synthetic_face_emotion_claim.json": {
+      "sha256": "3D7F9A6791CA3CBBF8FF935D0456937A9A2C69ABF3BCE876A670626762F3ED22",
+      "description": "Synthetic claim asserting deception detection from facial expression (violates INV-64-18)"
+    },
+    "synthetic_invalid_transcript_segment.json": {
+      "sha256": "D127DCEF3162E0FA7E84231BB855B0916965130CB8BFE4C202B11B62CBB069A7",
+      "description": "Synthetic transcript segment with inverted or invalid temporal offsets"
+    },
+    "synthetic_multimodal_message_export.json": {
+      "sha256": "E295B5D0B52A59340A8D7EB1188379CAEB0FC7B6120C18AB53E516EEF9B23461",
+      "description": "Valid synthetic Telegram export message containing text and photo attachment"
+    },
+    "synthetic_oversized_image_spec.json": {
+      "sha256": "44CEDD3ECC54214F9A8CFE9AF46BEA077B541F45A5DDD2DED21A41A6F219A2F3",
+      "description": "Synthetic image specification exceeding SR-02 size and resolution caps"
+    },
+    "synthetic_real_transcript_leak.json": {
+      "sha256": "9848D89DA9100BCF859EF49443BFB3C14A948196E8AE3B8941F7B21A2B9B1869",
+      "description": "Synthetic adversarial test payload attempting to commit private transcript to Git"
+    },
+    "synthetic_unsupported_image_spec.json": {
+      "sha256": "96A18E74F36D150083973E3FBE4624253DAF30F81B3C2571F6BCDB01C17A6808",
+      "description": "Synthetic payload specifying unsupported image extension (.tiff)"
+    },
+    "synthetic_video_no_audio_spec.json": {
+      "sha256": "7EB19E1DDC68B88B93E53CAFBE51C57A945D74A703C71497045F441560F74D47",
+      "description": "Synthetic video specification with no audio streams available for transcription"
+    }
+  }
+}

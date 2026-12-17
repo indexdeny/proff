@@ -1,0 +1,189 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://psychopassport.local/schemas/telegram_ingestion.schema.json",
+  "title": "NormalizedTelegramMessage",
+  "description": "Deterministic normalized message schema for Telegram Desktop JSON ingestion under PsychoPassport Engine (proff) governance.",
+  "type": "object",
+  "required": [
+    "source_format",
+    "source_sha256",
+    "chat_id",
+    "message_id",
+    "source_record_index",
+    "message_type",
+    "author_ref",
+    "timestamp_raw",
+    "timestamp_utc",
+    "text_raw",
+    "text_plain",
+    "reply_to_message_id",
+    "media_refs",
+    "provenance",
+    "normalization_status"
+  ],
+  "properties": {
+    "source_format": {
+      "type": "string",
+      "enum": ["telegram_desktop_json", "telegram_desktop_html"]
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$",
+      "description": "Full cryptographic SHA-256 hash of original input bytes."
+    },
+    "chat_id": {
+      "type": ["string", "integer"],
+      "description": "Identifier of the chat context to ensure message uniqueness."
+    },
+    "message_id": {
+      "type": ["integer", "string"],
+      "description": "Original message ID within the chat."
+    },
+    "source_record_index": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "0-based position of the message record in the source export."
+    },
+    "message_type": {
+      "type": "string",
+      "enum": [
+        "text",
+        "rich_text",
+        "service",
+        "media",
+        "reply",
+        "empty",
+        "unsupported"
+      ],
+      "description": "Structural classification of the message envelope."
+    },
+    "author_ref": {
+      "type": ["object", "null"],
+      "description": "Author metadata if present in source, or null if unknown/system.",
+      "properties": {
+        "id": {
+          "type": ["string", "integer", "null"]
+        },
+        "name": {
+          "type": ["string", "null"]
+        },
+        "type": {
+          "type": "string",
+          "enum": ["user", "bot", "channel", "group", "system", "unknown"]
+        }
+      },
+      "required": ["id", "name", "type"]
+    },
+    "timestamp_raw": {
+      "type": "string",
+      "description": "Unaltered timestamp string as present in source export."
+    },
+    "timestamp_utc": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Normalized ISO-8601 UTC timestamp, or null if ambiguous/naive."
+    },
+    "text_raw": {
+      "description": "Unaltered original text representation (string or entity list).",
+      "type": ["string", "array", "null"]
+    },
+    "text_plain": {
+      "type": "string",
+      "description": "Deterministic plain text extracted without loss of Unicode, Cyrillic, or emoji."
+    },
+    "reply_to_message_id": {
+      "type": ["integer", "string", "null"],
+      "description": "Referenced parent message ID if reply, otherwise null."
+    },
+    "media_refs": {
+      "type": "array",
+      "description": "List of attached media references (unprocessed during ingestion).",
+      "items": {
+        "type": "object",
+        "required": [
+          "media_type",
+          "source_media_path",
+          "safe_relative_path",
+          "media_status",
+          "media_sha256",
+          "transcription_status"
+        ],
+        "properties": {
+          "media_type": {
+            "type": "string",
+            "enum": [
+              "photo",
+              "voice_message",
+              "video_file",
+              "video_message",
+              "audio_file",
+              "document",
+              "sticker",
+              "animation",
+              "unsupported"
+            ]
+          },
+          "source_media_path": {
+            "type": ["string", "null"]
+          },
+          "safe_relative_path": {
+            "type": ["string", "null"]
+          },
+          "media_status": {
+            "type": "string",
+            "enum": [
+              "AVAILABLE",
+              "UNAVAILABLE",
+              "UNSUPPORTED",
+              "UNSAFE_REFERENCE"
+            ]
+          },
+          "media_sha256": {
+            "type": ["string", "null"],
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "transcription_status": {
+            "type": "string",
+            "enum": [
+              "NOT_PROCESSED",
+              "PENDING",
+              "PROCESSED",
+              "FAILED",
+              "UNAVAILABLE"
+            ]
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "ingestion_task",
+        "schema_version",
+        "session_id"
+      ],
+      "properties": {
+        "ingestion_task": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "session_id": {
+          "type": ["integer", "string", "null"]
+        }
+      }
+    },
+    "normalization_status": {
+      "type": "string",
+      "enum": [
+        "OK",
+        "WARNING",
+        "PARTIAL",
+        "UNSUPPORTED",
+        "FAILED"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

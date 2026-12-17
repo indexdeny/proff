@@ -1,0 +1,6 @@
+{
+  "name": "Invalid Envelope",
+  "data_items": [
+    {"id": 1, "text": "Wrong root structure, missing messages key"}
+  ]
+}

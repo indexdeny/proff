@@ -24,7 +24,7 @@ This policy governs the creation of recovery baselines, emergency rollback proce
 - A restoration is declared valid (`PASS`) only when 100% of restored files achieve byte-for-byte parity with the manifest.
 
 ### 2.3 Allowed Write Paths
-- Recovery writes are permitted solely within the canonical project root (`C:\Users\candy\Desktop\lil_projects\proff`).
+- Recovery writes are permitted solely within the canonical project root (`<PROJECT_ROOT>`).
 - Traversal or restoration outside this root is strictly forbidden.
 
 ### 2.4 Checkpointing on Interruption

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Embedded Script</title></head>
+<body>
+<div class="history">
+  <div class="message default clearfix" id="message7001">
+    <div class="from_name">JS Injector</div>
+    <div class="date details" title="19.11.2026 12:00:00 UTC+00:00">12:00</div>
+    <script type="text/javascript">
+      window.injected_variable = 42;
+      alert("XSS attempt");
+    </script>
+    <div class="text">Text following script tag.</div>
+  </div>
+</div>
+</body>
+</html>

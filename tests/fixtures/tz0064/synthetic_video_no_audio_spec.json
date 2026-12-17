@@ -1,0 +1,7 @@
+{
+  "attachment_id": "ATT-VID-001",
+  "filename": "video_note_silent.mp4",
+  "has_audio_track": false,
+  "expected_action": "NO_AUDIO_TRACK",
+  "reason": "Video container contains zero audio streams; transcription skipped"
+}

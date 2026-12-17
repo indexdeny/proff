@@ -1,0 +1,74 @@
+{
+  "contract_version": "1.0.0",
+  "mode": "synthetic",
+  "decisions": [
+    {
+      "decision_id": "dec_11111111111111111111111111111111",
+      "decision_request": {
+        "contract_version": "1.0.0",
+        "request_id": "req_11111111111111111111111111111111",
+        "review_item_id": "ritem_11111111111111111111111111111111",
+        "related_report_id": "rep_d41d8cd98f00b204e9800998ecf8427e",
+        "related_hypothesis_id": "hyp_11111111111111111111111111111111",
+        "review_queue_contract_version": "1.1.0",
+        "queue_id": "revq_937e21a4f02b4d1983c2149b1e779a55",
+        "source_dataset_ref": {
+          "chat_id": 999000201,
+          "source_hash": "a9ddd9823a44a0c81da56ae56eef6a0f4e44fef736e6cd6f01f5194ef4189cf6",
+          "source_file": "synthetic_dialogue_variant_a.json",
+          "message_count": 6
+        },
+        "evidence_refs": [
+          "ev_53cdf7d494e82361566c131ae61b4bbc"
+        ],
+        "requested_action": "REQUEST_HUMAN_INSPECTION",
+        "review_scope": "COMMUNICATION_CONTEXT",
+        "review_required": true,
+        "evidence_availability": "ANCHORED_EVIDENCE_AVAILABLE",
+        "authorization_status": "NOT_VERIFIED",
+        "execution_status": "NOT_EXECUTED",
+        "publication_effect": "NONE",
+        "review_status": "PENDING",
+        "report_status": "DRAFT"
+      },
+      "reviewer_disposition": "MAINTAIN_UNVERIFIED",
+      "reviewer_notes": "Синтетичний перегляд: повідомлення 101 містить часовий маркер 11:30. Статус залишається UNVERIFIED.",
+      "reviewer_id": "synth_rev_e53_001",
+      "simulation_marker": "SYNTHETIC_SIMULATION_ONLY"
+    },
+    {
+      "decision_id": "dec_22222222222222222222222222222222",
+      "decision_request": {
+        "contract_version": "1.0.0",
+        "request_id": "req_22222222222222222222222222222222",
+        "review_item_id": "ritem_22222222222222222222222222222222",
+        "related_report_id": "rep_d41d8cd98f00b204e9800998ecf8427e",
+        "related_hypothesis_id": "hyp_22222222222222222222222222222222",
+        "review_queue_contract_version": "1.1.0",
+        "queue_id": "revq_937e21a4f02b4d1983c2149b1e779a55",
+        "source_dataset_ref": {
+          "chat_id": 999000201,
+          "source_hash": "a9ddd9823a44a0c81da56ae56eef6a0f4e44fef736e6cd6f01f5194ef4189cf6",
+          "source_file": "synthetic_dialogue_variant_a.json",
+          "message_count": 6
+        },
+        "evidence_refs": [
+          "ev_418a7d18b7ea0353b77de360e74de44e"
+        ],
+        "requested_action": "REQUEST_HUMAN_INSPECTION",
+        "review_scope": "COMMUNICATION_CONTEXT",
+        "review_required": true,
+        "evidence_availability": "ANCHORED_EVIDENCE_AVAILABLE",
+        "authorization_status": "NOT_VERIFIED",
+        "execution_status": "NOT_EXECUTED",
+        "publication_effect": "NONE",
+        "review_status": "PENDING",
+        "report_status": "DRAFT"
+      },
+      "reviewer_disposition": "MAINTAIN_UNVERIFIED",
+      "reviewer_notes": "Синтетичний перегляд: повідомлення 104 вказує на розбіжність за часом. Статус залишається UNVERIFIED.",
+      "reviewer_id": "synth_rev_e53_002",
+      "simulation_marker": "SYNTHETIC_SIMULATION_ONLY"
+    }
+  ]
+}
